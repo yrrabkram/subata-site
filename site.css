@@ -43,13 +43,11 @@ h1, h2, p, dd { text-wrap: pretty; }
 .work::before { content: ""; position: absolute; inset: 0; z-index: -1; }
 .work-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2.5rem, 7vw, 6rem); align-items: center; }
 .kyrtn .copy { order: 2; }
-.num { margin: 0 0 1.6rem; font: italic 1rem var(--serif); color: var(--accent); opacity: .8; }
-.num::after { content: ""; display: inline-block; width: 2.5rem; height: 1px; margin-left: .8rem; vertical-align: middle; background: currentColor; opacity: .5; }
 .title { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.2rem; }
 .icon { width: 64px; height: 64px; border-radius: 15px; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 12px 30px rgba(0,0,0,.45); }
 .work h2 { margin: 0; color: var(--bright); font: 400 clamp(2.6rem, 6vw, 4.2rem)/1 var(--serif); letter-spacing: -.02em; }
 .lead { margin: 0 0 1rem; color: var(--bright); font: italic clamp(1.25rem, 2.4vw, 1.55rem)/1.35 var(--serif); max-width: 26rem; }
-.copy > p:not(.num):not(.lead) { margin: 0 0 2rem; max-width: 29rem; color: #b5b7c1; }
+.copy > p:not(.lead) { margin: 0 0 2rem; max-width: 29rem; color: #b5b7c1; }
 .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1.4rem 2.2rem; margin: 0 0 2.2rem; padding: 1.2rem 0 0;
   border-top: 1px solid var(--line); max-width: 31rem; }
 .facts dt { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: .2rem; }
