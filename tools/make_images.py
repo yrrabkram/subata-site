@@ -1,8 +1,8 @@
 """Builds the images in ../img for the home page.
 
-Recenter's App Store screenshot goes in the same iPhone frame the Likealog site uses
-(~/Projects/likealog/design/site/phone-frame.webp). Likealog's framed shot and icon come from
-the Likealog site. Kyrtn's photo comes from the Kyrtn repo (~/Desktop/kyrtn/public/marketing).
+All three apps go in the same iPhone frame the Likealog site uses
+(~/Projects/likealog/design/site/phone-frame.webp): Likealog's App Store shot 4-done.png, Recenter's
+App Store shot 02-water.png, and a screenshot of Kyrtn's demo program (run tools/shoot-kyrtn.mjs first).
 
 Usage: python3 tools/make_images.py
 """
@@ -14,7 +14,6 @@ OUT = Path(__file__).resolve().parent.parent / "img"
 FRAME = HOME / "Projects/likealog/design/site/phone-frame.webp"
 LIKEALOG = HOME / "Projects/likealog/site/img"
 RECENTER = HOME / "Recenter-neon"
-KYRTN = HOME / "Desktop/kyrtn/public/marketing"
 WIDTH = 560
 
 def framed(shot_path, out_name):
@@ -36,9 +35,17 @@ def framed(shot_path, out_name):
 def icon(src, out_name, size=256):
     Image.open(src).convert("RGB").resize((size, size), Image.LANCZOS).save(OUT / out_name, optimize=True); print("wrote", out_name)
 
+def kyrtn_screen():
+    """tools/shots/kyrtn-program.png (from tools/shoot-kyrtn.mjs) with room for the status bar on top."""
+    shot = Image.open(Path(__file__).resolve().parent / "shots/kyrtn-program.png").convert("RGB")
+    top = 150                                                   # 50pt of the program's own background
+    canvas = Image.new("RGB", shot.size, shot.getpixel((4, 4)))
+    canvas.paste(shot.crop((0, 0, shot.width, shot.height - top)), (0, top))
+    out = Path(__file__).resolve().parent / "shots/kyrtn-screen.png"; canvas.save(out); return out
+
+# every app on the same phone
+framed(HOME / "Projects/likealog/design/app-store/4-done.png", "likealog-shot.webp")
+framed(kyrtn_screen(), "kyrtn-shot.webp")
 framed(RECENTER / "store-assets/screenshots/02-water.png", "recenter-shot.webp")
 icon(RECENTER / "recenter-icon.png", "recenter-icon.png")
 icon(LIKEALOG / "icon-256.png", "likealog-icon.png")
-Image.open(LIKEALOG / "framed-5-night.webp").save(OUT / "likealog-shot.webp", quality=85, method=6); print("wrote likealog-shot.webp")
-k = Image.open(KYRTN / "kyrtn-phone.jpg").convert("RGB")
-k.resize((720, round(k.height * 720 / k.width)), Image.LANCZOS).save(OUT / "kyrtn-shot.webp", quality=82, method=6); print("wrote kyrtn-shot.webp")

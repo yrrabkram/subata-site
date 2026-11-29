@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Subata Labs</title>
-<meta name="description" content="Subata Labs is an independent studio making calm, carefully made apps: Likealog, Recenter and Kyrtn.">
-<meta name="theme-color" content="#0d0e12">
+<meta name="description" content="Subata Labs is an independent studio making calm, useful apps: Likealog, Kyrtn and Recenter.">
+<meta name="theme-color" content="#0c0d11">
 <link rel="canonical" href="https://subata.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Subata Labs">
@@ -19,64 +19,107 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
 <header class="wrap top">
-  <a class="name" href="/">Subata Labs</a>
+  <a class="name" href="/"><span class="dot" aria-hidden="true"></span>Subata Labs</a>
+  <nav aria-label="Apps"><a href="#likealog">Likealog</a><a href="#kyrtn">Kyrtn</a><a href="#recenter">Recenter</a></nav>
 </header>
 
 <main>
-<section class="wrap intro">
-  <h1>Small apps, made with&nbsp;care.</h1>
-  <p>Subata Labs is an independent studio making calm, useful software for the iPhone and the&nbsp;web.</p>
+<section class="hero">
+  <div class="wrap hero-copy reveal">
+    <p class="eyebrow">An independent app studio</p>
+    <h1>Small apps, <em>made with&nbsp;care.</em></h1>
+    <p class="sub">Subata Labs makes calm, useful software for the iPhone and the web. Here’s what we’ve made so&nbsp;far.</p>
+  </div>
+  <div class="trio reveal" aria-hidden="true">
+    <a href="#likealog" tabindex="-1"><img src="img/likealog-shot.webp" alt="" width="560" height="1103"></a>
+    <a href="#kyrtn" tabindex="-1"><img src="img/kyrtn-shot.webp" alt="" width="560" height="1103"></a>
+    <a href="#recenter" tabindex="-1"><img src="img/recenter-shot.webp" alt="" width="560" height="1103"></a>
+  </div>
 </section>
 
-<section class="wrap works" aria-label="Work">
-
-  <article class="work likealog">
-    <div class="copy">
-      <img class="icon" src="img/likealog-icon.png" alt="" width="64" height="64">
-      <h2>Likealog</h2>
-      <p class="meta">iPhone · Coming soon to the App&nbsp;Store</p>
+<section class="work likealog" id="likealog">
+  <div class="wrap work-grid">
+    <div class="copy reveal">
+      <p class="num">01</p>
+      <div class="title"><img class="icon" src="img/likealog-icon.png" alt="" width="64" height="64"><h2>Likealog</h2></div>
       <p class="lead">Put tomorrow’s stuff up, and sleep well&nbsp;tonight.</p>
-      <p>A bedtime app. Write down tomorrow’s tasks, and each one becomes a star in a real constellation. Then lie back under a realistic night sky and drift off to soft music, a deep hum and brown&nbsp;noise.</p>
-      <a class="more" href="likealog/">More about Likealog <span aria-hidden="true">→</span></a>
+      <p>A bedtime app. Write down tomorrow’s tasks, and each one becomes a star in a real constellation, then goes to your Reminders for the morning. Lie back under a realistic night sky and drift off to soft music, a deep hum and brown&nbsp;noise.</p>
+      <dl class="facts">
+        <div><dt>For</dt><dd>iPhone</dd></div>
+        <div><dt>Status</dt><dd>Coming soon to the App Store</dd></div>
+        <div><dt>Price</dt><dd>Free for 7 days, then $9.99 once</dd></div>
+      </dl>
+      <a class="btn" href="likealog/">Explore Likealog <span aria-hidden="true">→</span></a>
     </div>
-    <a class="pic phone" href="likealog/" tabindex="-1"><img src="img/likealog-shot.webp" alt="Likealog’s night sky, with Orion among thousands of faint stars and the Milky Way" width="560" height="1103" loading="lazy"></a>
-  </article>
+    <a class="phone reveal" href="likealog/" tabindex="-1"><img src="img/likealog-shot.webp" alt="Tomorrow’s tasks by the brightest stars of Orion, with a Send to Reminders button" width="560" height="1103" loading="lazy"></a>
+  </div>
+</section>
 
-  <article class="work recenter">
-    <div class="copy">
-      <img class="icon" src="img/recenter-icon.png" alt="" width="64" height="64">
-      <h2>Recenter</h2>
-      <p class="meta">iPhone · On the App&nbsp;Store</p>
-      <p class="lead">A calming tilt-to-balance&nbsp;toy.</p>
-      <p>Gently tilt your phone to keep a glowing droplet centered while colored spheres drift by and chime like bells. No score, no way to lose. There’s a game when you want one, and a sleep mode that plays on with the screen&nbsp;dark.</p>
-      <a class="more" href="https://apps.apple.com/us/app/recenter-calming/id6795658192">View on the App Store <span aria-hidden="true">↗</span></a>
-    </div>
-    <a class="pic phone" href="https://apps.apple.com/us/app/recenter-calming/id6795658192" tabindex="-1"><img src="img/recenter-shot.webp" alt="Recenter: a glass droplet in the center of a dark screen, with a green sphere trailing past" width="560" height="1103" loading="lazy"></a>
-  </article>
-
-  <article class="work kyrtn">
-    <div class="copy">
-      <img class="icon" src="img/kyrtn-icon.svg" alt="" width="64" height="64">
-      <h2>Kyrtn</h2>
-      <p class="meta">Web · For the performing&nbsp;arts</p>
+<section class="work kyrtn" id="kyrtn">
+  <div class="wrap work-grid">
+    <div class="copy reveal">
+      <p class="num">02</p>
+      <div class="title"><img class="icon" src="img/kyrtn-icon.svg" alt="" width="64" height="64"><h2>Kyrtn</h2></div>
       <p class="lead">Digital programs for live&nbsp;performance.</p>
-      <p>Theaters, orchestras, dance companies and the rest of the performing arts use Kyrtn to share their programs on any phone, and to document what they&nbsp;do.</p>
-      <a class="more" href="https://kyrtn.com">Visit kyrtn.com <span aria-hidden="true">↗</span></a>
+      <p>Theaters, orchestras, dance companies and the rest of the performing arts use Kyrtn to put their programs on every phone in the house, and to see how audiences read&nbsp;them.</p>
+      <dl class="facts">
+        <div><dt>For</dt><dd>The web, on any phone</dd></div>
+        <div><dt>Status</dt><dd>Live at kyrtn.com</dd></div>
+        <div><dt>Price</dt><dd>Free to publish</dd></div>
+      </dl>
+      <a class="btn" href="https://kyrtn.com">Visit kyrtn.com <span aria-hidden="true">↗</span></a>
     </div>
-    <a class="pic photo" href="https://kyrtn.com" tabindex="-1"><img src="img/kyrtn-shot.webp" alt="A Kyrtn program for a fall dance concert, open on a phone" width="720" height="1076" loading="lazy"></a>
-  </article>
+    <a class="phone reveal" href="https://kyrtn.com" tabindex="-1"><img src="img/kyrtn-shot.webp" alt="A Kyrtn program for Kinesis, a fall dance concert, open on a phone" width="560" height="1103" loading="lazy"></a>
+  </div>
+</section>
 
+<section class="work recenter" id="recenter">
+  <div class="wrap work-grid">
+    <div class="copy reveal">
+      <p class="num">03</p>
+      <div class="title"><img class="icon" src="img/recenter-icon.png" alt="" width="64" height="64"><h2>Recenter</h2></div>
+      <p class="lead">Something to hold when life starts to&nbsp;tilt.</p>
+      <p>Gently tilt your phone to keep a glowing droplet centered while soft spheres drift in and chime like bells. No score, no way to lose. Four modes, including box-breathing meditation and a sleep soundscape that’s never the same&nbsp;twice.</p>
+      <dl class="facts">
+        <div><dt>For</dt><dd>iPhone</dd></div>
+        <div><dt>Status</dt><dd>On the App Store</dd></div>
+        <div><dt>Price</dt><dd>Free</dd></div>
+      </dl>
+      <a class="btn" href="https://apps.apple.com/us/app/recenter-calming/id6795658192">View on the App Store <span aria-hidden="true">↗</span></a>
+    </div>
+    <a class="phone reveal" href="https://apps.apple.com/us/app/recenter-calming/id6795658192" tabindex="-1"><img src="img/recenter-shot.webp" alt="Recenter: a glass droplet in the center of a dark screen, with a green sphere trailing past" width="560" height="1103" loading="lazy"></a>
+  </div>
+</section>
+
+<section class="wrap hello reveal">
+  <h2>Say&nbsp;hello.</h2>
+  <p>Questions, ideas or kind words are always&nbsp;welcome.</p>
+  <a class="mail" href="mailto:subatalabs@gmail.com">subatalabs@gmail.com</a>
 </section>
 </main>
 
 <footer class="wrap">
   <span>© 2026 Subata Labs, LLC</span>
-  <a href="mailto:subatalabs@gmail.com">subatalabs@gmail.com</a>
+  <nav aria-label="Likealog"><a href="likealog/support/">Likealog Support</a><a href="likealog/privacy/">Likealog Privacy</a></nav>
 </footer>
 
+<script>
+// gentle fade-up as each part scrolls into view (skipped for reduced motion; content shows without JS)
+(function () {
+  var els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    els.forEach(function (el) { el.classList.add("in"); }); return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body>
 </html>
