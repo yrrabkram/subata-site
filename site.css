@@ -35,6 +35,7 @@ h1, h2, p, dd { text-wrap: pretty; }
 .trio a:nth-child(2) { transform: translateY(-.6rem) rotate(-2deg); z-index: 1; }
 .trio a:nth-child(3) { transform: translate(-.4rem, 1.1rem) rotate(5.5deg); }
 .trio a:hover { transform: translateY(-1.4rem) rotate(0deg); z-index: 3; }
+.trio a.top { z-index: 3; }                      /* the last phone rolled over stays on top */
 .trio img { display: block; width: 100%; height: auto; }
 
 /* works */
