@@ -71,12 +71,7 @@ h1, h2, p, dd { text-wrap: pretty; }
   radial-gradient(26rem 22rem at 85% 70%, rgba(40,200,110,.10), transparent 70%),
   linear-gradient(#0d0a17, #150d22); }
 
-/* hello + footer */
-.hello { text-align: center; padding-top: clamp(5rem, 11vw, 8rem); padding-bottom: clamp(4rem, 9vw, 6.5rem); }
-.hello h2 { margin: 0 0 .8rem; color: var(--bright); font: 400 clamp(2.2rem, 5.5vw, 3.6rem)/1.05 var(--serif); letter-spacing: -.02em; }
-.hello p { margin: 0 0 1.6rem; color: #a3a5b0; }
-.mail { font: italic clamp(1.15rem, 2.6vw, 1.45rem) var(--serif); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.25); padding-bottom: .15rem; transition: border-color .2s; }
-.mail:hover { border-color: var(--bright); }
+/* footer */
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.5rem; padding-top: 1.8rem; padding-bottom: 2.6rem;
   border-top: 1px solid var(--line); color: var(--dim); font-size: .85rem; }
 .foot { display: flex; align-items: center; gap: 1.6rem; }
