@@ -1,0 +1,102 @@
+:root { color-scheme: dark; --bg: #0b0d1e; --ink: #d9dcf0; --bright: #f2f3fb; --dim: #8a8fb3; --link: #aab4ff; --line: rgba(255,255,255,.09); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: #171733; }
+body {
+  margin: 0; color: var(--ink); background: var(--bg);
+  background-image: url("img/stars.png"), linear-gradient(#090c1c, #171733);
+  background-size: 900px, 100% 100%; background-attachment: fixed;
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+/* starry sky that scrolls slower than the page (sky.js). The drift is a scroll-driven animation, so the
+   browser moves it in step with scrolling (no JavaScript per frame, no jitter on iPhone). Browsers without
+   scroll-driven animations get a still sky. The body background above is the no-JS fallback. */
+.has-sky body { background: transparent; }
+.sky { position: fixed; top: 0; left: 0; right: 0; height: 120vh; height: calc(100lvh + 80px); z-index: -1;
+  pointer-events: none; overflow: hidden; background: linear-gradient(#090c1c, #171733); }
+.stars { position: absolute; top: 0; left: 0; right: 0; height: calc(100% + var(--drift, 0px));
+  background: url("img/stars.png") 0 0 / 900px; will-change: transform; }
+@supports (animation-timeline: scroll()) {
+  .stars { animation: drift linear both; animation-timeline: scroll(root); }
+}
+@keyframes drift { to { transform: translate3d(0, calc(-1 * var(--drift, 0px)), 0); } }
+.stars i { position: absolute; border-radius: 50%; background: #eef0ff; opacity: .7;
+  box-shadow: 0 0 6px 1px rgba(200,205,255,.55); animation: twinkle ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .63; transform: scale(.97); } to { opacity: .77; transform: scale(1.03); } }
+main { max-width: 38rem; margin: 0 auto; padding: 3.5rem clamp(1.75rem, 7vw, 3rem) 4rem; }
+h1 { font-size: 1.6rem; font-weight: 600; color: var(--bright); margin: 0 0 .25rem; }
+h2 { font-size: 1.05rem; font-weight: 600; color: var(--bright); margin: 2rem 0 .35rem; }
+p, ul { margin: 0 0 1rem; }
+a { color: var(--link); }
+.date, footer, .dim { color: var(--dim); font-size: .9rem; }
+footer { margin-top: 3rem; }
+footer a { color: var(--dim); }
+.back { display: inline-block; margin-bottom: 1.5rem; font-size: .9rem; color: var(--dim); text-decoration: none; }
+
+/* ---------- home: app landing page ---------- */
+.home main { max-width: none; padding: 0; }
+.wrap { max-width: 72rem; margin: 0 auto; padding-left: clamp(1.75rem, 7vw, 6rem); padding-right: clamp(1.75rem, 7vw, 6rem); }
+
+
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; padding-top: 5rem; padding-bottom: 4rem; }
+.hero .logo { width: 7.5rem; height: auto; margin-bottom: 1.6rem;
+  filter: drop-shadow(0 0 6px rgba(199,204,255,.45)) drop-shadow(0 0 18px rgba(158,168,255,.25)); }
+.hero h1 { font-size: clamp(1.55rem, 4.2vw, 2.85rem); line-height: 1.08; font-weight: 600; letter-spacing: -.02em; margin: 0 0 1.2rem; }
+.hero h1 .l1 { white-space: nowrap; }
+.hero h1 .l2 { color: #a9aed0; font-weight: 300; }
+.lede { font-size: 1.15rem; color: #b9bdd6; max-width: 30rem; margin-bottom: 2rem; }
+.lede p { margin: 0 0 .85em; }
+.lede p:last-child { margin-bottom: 0; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.2rem; }
+.badge { display: inline-flex; flex-direction: column; justify-content: center; height: 3.4rem; padding: 0 1.3rem;
+  background: #000; border: 1px solid #5c5f73; border-radius: .7rem; color: #fff; text-decoration: none; line-height: 1.15; }
+.badge small { font-size: .68rem; letter-spacing: .02em; }
+.badge b { font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; }
+.cta .dim { margin: 0; font-size: .88rem; line-height: 1.4; }
+
+.phone { width: 100%; max-width: 19rem; margin: 0 auto; filter: drop-shadow(0 30px 50px rgba(0,0,0,.5)) drop-shadow(0 0 60px rgba(140,150,255,.16)); }
+.phone img { display: block; width: 100%; height: auto; }
+.hero .phone { max-width: 17rem; }
+
+.features { padding-top: 2rem; padding-bottom: 3rem; }
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; padding: 4rem 0; border-top: 1px solid var(--line); }
+.feature:nth-child(even) .copy { order: 2; }
+.feature .phone { max-width: 15rem; }
+.feature h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 1rem; }
+.feature p { color: #b9bdd6; max-width: 27rem; }
+.feature .cite { margin-top: -.4rem; font-size: .8rem; }
+.feature .cite a { color: var(--dim); text-decoration: none; }
+.feature .cite a:hover { text-decoration: underline; }
+
+.promises { padding-top: 4.5rem; padding-bottom: 4.5rem; border-top: 1px solid var(--line); text-align: center; }
+.promises h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 2.2rem; letter-spacing: -.015em; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: left; }
+.card { border: 1px solid var(--line); background: rgba(255,255,255,.03); border-radius: 1.1rem; padding: 1.3rem 1.4rem; }
+.card b { display: block; color: var(--bright); font-weight: 600; margin-bottom: .2rem; }
+.card span { color: var(--dim); font-size: .92rem; line-height: 1.5; display: block; }
+
+.closing { text-align: center; padding-top: 5rem; padding-bottom: 3rem; border-top: 1px solid var(--line); }
+.closing .icon { width: 84px; height: 84px; border-radius: 19px; box-shadow: 0 0 60px rgba(140,150,255,.25); }
+.closing h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); letter-spacing: -.015em; margin: 1.4rem 0 .6rem; }
+.closing p { color: #b9bdd6; }
+.closing .cta { justify-content: center; margin-top: 1.6rem; }
+
+.home footer { border-top: 1px solid var(--line); margin: 0; }
+.home footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; padding-top: 1.6rem; padding-bottom: 2.4rem; }
+.home footer nav a { margin-left: 1.2rem; text-decoration: none; }
+.home footer nav a:first-child { margin-left: 0; }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 3rem; padding-bottom: 2rem; gap: 2.5rem; }
+  .lede { margin-left: auto; margin-right: auto; }
+  .cta { justify-content: center; }
+  .hero .phone { max-width: 15rem; transform: none; }
+  .hero h1 { font-size: min(7.9vw, 2.6rem); }
+  .feature { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0; text-align: center; }
+  .feature:nth-child(even) .copy { order: 0; }
+  .feature p { margin-left: auto; margin-right: auto; }
+  .feature .phone { max-width: 14rem; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .home footer .wrap { justify-content: center; text-align: center; }
+}
+@media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
