@@ -132,7 +132,7 @@
 (function () {
   var phones = [].slice.call(document.querySelectorAll(".trio a"));
   phones.forEach(function (p) { p.addEventListener("mouseenter", function () {
-    phones.forEach(function (o) { o.classList.toggle("top", o === p); }); }); });
+    phones.forEach(function (o) { o.classList.toggle("front", o === p); }); }); });
 })();
 // footer menus: one open at a time; a click elsewhere or Escape closes them
 (function () {
