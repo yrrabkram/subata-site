@@ -35,15 +35,15 @@ Nothing at subata.com is worth keeping: `@` and `www` show an old “Coming Soon
    DNS › Nameservers › Change › “I’ll use my own nameservers”, and enter those two.
 4. Wait for Cloudflare’s email saying subata.com is active (usually under an hour, at most a day).
 
-### 2. barry@subata.com → Gmail (Cloudflare Email Routing)
+### 2. hello@subata.com → Gmail (Cloudflare Email Routing)
 
 1. Cloudflare › subata.com › Email › Email Routing › Get started.
-2. Custom address `barry`, action “Send to an email”, destination `subatalabs@gmail.com`. Cloudflare emails
+2. Custom address `hello`, action “Send to an email”, destination `subatalabs@gmail.com`. Cloudflare emails
    that inbox a link to confirm it.
 3. Let Cloudflare add its records (three MX `route1/2/3.mx.cloudflare.net` and an SPF TXT).
-4. Send a test email to barry@subata.com, then switch the site’s Contact link (`mailto:` in `index.html`).
+4. Send a test email to hello@subata.com, then switch the site’s Contact link (`mailto:` in `index.html`).
 
-This forwards only. Replying *as* barry@ needs a sending service later.
+This forwards only. Replying *as* hello@ needs a sending service later.
 
 ### 3. Point the website at GitHub Pages (when it goes live)
 
