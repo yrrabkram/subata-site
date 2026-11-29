@@ -102,7 +102,25 @@
 
 <footer class="wrap">
   <span>© 2026 Subata Labs, LLC</span>
-  <nav aria-label="Likealog"><a href="likealog/support/">Likealog Support</a><a href="likealog/privacy/">Likealog Privacy</a></nav>
+  <nav class="foot" aria-label="Help">
+    <details class="menu">
+      <summary>Support</summary>
+      <div class="pop">
+        <a href="likealog/support/">Likealog</a>
+        <a href="https://kyrtn.com/support">Kyrtn</a>
+        <a href="https://luminous-cheesecake-dd03dd.netlify.app/">Recenter</a>
+      </div>
+    </details>
+    <details class="menu">
+      <summary>Privacy</summary>
+      <div class="pop">
+        <a href="likealog/privacy/">Likealog</a>
+        <a href="https://kyrtn.com/legal#privacy">Kyrtn</a>
+        <a href="https://illustrious-semifreddo-4d3e35.netlify.app/">Recenter</a>
+      </div>
+    </details>
+    <a href="mailto:subatalabs@gmail.com">Contact</a>
+  </nav>
 </footer>
 
 <script>
@@ -116,6 +134,14 @@
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -8% 0px" });
   els.forEach(function (el) { io.observe(el); });
+})();
+// footer menus: one open at a time; a click elsewhere or Escape closes them
+(function () {
+  var menus = [].slice.call(document.querySelectorAll(".menu"));
+  menus.forEach(function (m) { m.addEventListener("toggle", function () {
+    if (m.open) menus.forEach(function (o) { if (o !== m) o.open = false; }); }); });
+  document.addEventListener("click", function (e) { menus.forEach(function (m) { if (!m.contains(e.target)) m.open = false; }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") menus.forEach(function (m) { m.open = false; }); });
 })();
 </script>
 </body>

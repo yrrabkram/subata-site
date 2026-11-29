@@ -80,7 +80,19 @@ h1, h2, p, dd { text-wrap: pretty; }
 .mail:hover { border-color: var(--bright); }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.5rem; padding-top: 1.8rem; padding-bottom: 2.6rem;
   border-top: 1px solid var(--line); color: var(--dim); font-size: .85rem; }
-footer nav { display: flex; gap: 1.4rem; }
+.foot { display: flex; align-items: center; gap: 1.6rem; }
+.menu { position: relative; }
+.menu summary { list-style: none; cursor: pointer; color: var(--dim); transition: color .2s; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: ""; display: inline-block; width: .38em; height: .38em; margin-left: .45em; vertical-align: .2em;
+  border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); transition: transform .2s; }
+.menu[open] summary::after { transform: translateY(.15em) rotate(-135deg); }
+.menu summary:hover, .menu[open] summary { color: var(--ink); }
+.pop { position: absolute; bottom: calc(100% + .7rem); left: 50%; transform: translateX(-50%); min-width: 9.5rem; padding: .4rem;
+  background: #17181e; border: 1px solid rgba(255,255,255,.1); border-radius: .8rem; box-shadow: 0 18px 40px rgba(0,0,0,.5); z-index: 5;
+  text-align: left; }
+.pop a { display: block; padding: .45rem .75rem; border-radius: .5rem; color: var(--ink); white-space: nowrap; }
+.pop a:hover { background: rgba(255,255,255,.06); color: var(--bright); }
 footer a { color: var(--dim); text-decoration: none; }
 footer a:hover { color: var(--ink); }
 
