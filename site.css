@@ -24,10 +24,8 @@ h1, h2, p, dd { text-wrap: pretty; }
               radial-gradient(30rem 20rem at 20% 85%, rgba(171,28,58,.10), transparent 70%),
               radial-gradient(30rem 20rem at 80% 85%, rgba(61,220,120,.07), transparent 70%); }
 .hero-copy { padding-top: clamp(3.5rem, 10vw, 7rem); }
-.eyebrow { margin: 0 0 1.4rem; color: var(--dim); font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; }
 .hero h1 { margin: 0 auto 1.4rem; max-width: 14ch; color: var(--bright); font: 400 clamp(2.6rem, 8vw, 5.6rem)/1 var(--serif);
   letter-spacing: -.025em; text-wrap: balance; }
-.hero h1 em { font-style: italic; color: #b9b5c9; }
 .sub { margin: 0 auto; max-width: 32rem; font-size: clamp(1.05rem, 2vw, 1.2rem); color: #a3a5b0; }
 
 .trio { display: flex; justify-content: center; align-items: flex-start; margin: clamp(3rem, 7vw, 5rem) auto 0; padding: 0 1rem; max-width: 60rem; }
