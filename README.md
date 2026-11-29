@@ -4,8 +4,9 @@ The Subata Labs website: a static HTML/CSS portfolio for Likealog, Recenter and 
 Hosted free on GitHub Pages (repo `yrrabkram/subata-site`, branch `main`, root folder) at the custom domain in `CNAME`.
 
 - `index.html`, `site.css`: the home page.
-- `likealog/`: a copy of the Likealog site (`~/Projects/likealog/site`). Don’t edit it here.
-  Change the Likealog site, then run `tools/sync-likealog.sh` and commit here.
+- `likealog/`: the Likealog website (subata.com/likealog/, with support/ and privacy/). This is its only home now:
+  edit it here. Its framed screenshots come from `~/Projects/likealog/design/site/frame_shots.py`, which writes
+  into `likealog/img/`.
 - `tools/make_images.py`: rebuilds `img/` (framed Recenter screenshot, icons, Likealog and Kyrtn images).
 - `404.html`: served by GitHub Pages for any missing page.
 
@@ -55,8 +56,6 @@ This forwards only. Replying *as* barry@ needs a sending service later.
 
 ## Likealog URLs
 
-subata.com/likealog/ is Likealog’s home from now on. The old site at
-https://yrrabkram.github.io/likealog-site/ stays exactly as it is for now, because App Store Connect
-(Marketing, Support and Privacy URLs) points at it and is locked during review. After 1.0 is approved:
-update those URLs to https://subata.com/likealog/, …/likealog/support/ and …/likealog/privacy/,
-then turn the old pages into redirects to the new ones.
+subata.com/likealog/ is Likealog’s only website. The old site at https://yrrabkram.github.io/likealog-site/
+(repo yrrabkram/likealog-site) is just redirects now: /, /support/ and /privacy/ go to the same pages here.
+App Store Connect should use https://subata.com/likealog/, …/likealog/support/ and …/likealog/privacy/.

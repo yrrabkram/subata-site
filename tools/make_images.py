@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HOME = Path.home()
 OUT = Path(__file__).resolve().parent.parent / "img"
 FRAME = HOME / "Projects/likealog/design/site/phone-frame.webp"
-LIKEALOG = HOME / "Projects/likealog/site/img"
+LIKEALOG = Path(__file__).resolve().parent.parent / "likealog/img"
 RECENTER = HOME / "Recenter-neon"
 WIDTH = 560
 
