@@ -20,41 +20,38 @@ gh api -X POST repos/yrrabkram/subata-site/pages -f 'source[branch]=main' -f 'so
 
 GitHub reads the `CNAME` file and sets the custom domain to subata.com.
 
-## DNS for subata.com
+## DNS and email for subata.com (Cloudflare, free)
 
-The domain is registered at GoDaddy, and its DNS is hosted by Media Temple (nameservers
-ns1/ns2.mediatemple.net), so the records are edited in the Media Temple (now GoDaddy) DNS editor
-for subata.com. Right now `@` and `www` point at 72.167.57.155, an old “Coming Soon” page.
+The domain is registered at GoDaddy, but its DNS was hosted on Media Temple (nameservers ns1/ns2.mediatemple.net),
+and that account is gone. So the DNS moves to Cloudflare’s free plan, which also forwards email for free.
+Nothing at subata.com is worth keeping: `@` and `www` show an old “Coming Soon” page, and the old mail server isn’t used.
 
-1. **Verify the domain with GitHub first** (stops anyone else claiming it): github.com › Settings ›
-   Pages › Add a domain › `subata.com`. GitHub shows a TXT record named
-   `_github-pages-challenge-yrrabkram` with a code. Add it, then click Verify.
-2. **Replace the `@` A record** (72.167.57.155) with these four A records:
-   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-3. Optional, for IPv6: add four AAAA records for `@`:
-   `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
-4. **Point `www` at GitHub**: delete the existing `www` record and add CNAME `www` → `yrrabkram.github.io`.
-   GitHub then redirects www.subata.com to subata.com.
-5. **Email**: don’t touch the mail records while doing the website steps. Email is set up separately (see below).
-6. Wait for DNS (minutes to a few hours), then check that `dig +short subata.com` shows the 185.199.x.153 addresses.
-   In the repo’s Settings › Pages, wait for the certificate and tick **Enforce HTTPS**.
+### 1. Move DNS to Cloudflare (any time)
 
-## Email: barry@subata.com → Gmail (ImprovMX, free)
+1. Make a free account at cloudflare.com. Add a domain › `subata.com` › Free plan.
+2. Cloudflare scans the old records. Delete everything it finds (old A, MX, SPF and `www` records).
+3. Cloudflare shows two nameservers (like `xxx.ns.cloudflare.com`). At GoDaddy: My Products › subata.com ›
+   DNS › Nameservers › Change › “I’ll use my own nameservers”, and enter those two.
+4. Wait for Cloudflare’s email saying subata.com is active (usually under an hour, at most a day).
 
-Forwarding only: mail to barry@subata.com lands in subatalabs@gmail.com. Replying *as* barry@ needs a paid
-sending service later.
+### 2. barry@subata.com → Gmail (Cloudflare Email Routing)
 
-1. Sign up at improvmx.com (free plan), add the domain `subata.com`, and create the alias `barry` →
-   `subatalabs@gmail.com`. ImprovMX shows the exact records it wants. They should match these:
-2. In the Media Temple DNS editor for subata.com:
-   - **Delete** the old MX record `10 mail.subata.com` (it points at an old Media Temple mail server).
-   - **Add** MX `@` → `mx1.improvmx.com`, priority 10, and MX `@` → `mx2.improvmx.com`, priority 20.
-   - **Replace** the SPF TXT record `v=spf1 mx include:cmail1.com ~all` with `v=spf1 include:spf.improvmx.com ~all`.
-     (A domain may have only one SPF record. `cmail1.com` is Campaign Monitor. Keep `include:cmail1.com` in the new
-     record only if subata.com still sends newsletters through it.)
-   - The `mail` A record can stay. Nothing will use it.
-3. Click Check in ImprovMX until it says the records are right, then send a test email to barry@subata.com.
-4. Then switch the site’s Contact link (`mailto:` in `index.html`) to barry@subata.com.
+1. Cloudflare › subata.com › Email › Email Routing › Get started.
+2. Custom address `barry`, action “Send to an email”, destination `subatalabs@gmail.com`. Cloudflare emails
+   that inbox a link to confirm it.
+3. Let Cloudflare add its records (three MX `route1/2/3.mx.cloudflare.net` and an SPF TXT).
+4. Send a test email to barry@subata.com, then switch the site’s Contact link (`mailto:` in `index.html`).
+
+This forwards only. Replying *as* barry@ needs a sending service later.
+
+### 3. Point the website at GitHub Pages (when it goes live)
+
+1. **Verify the domain with GitHub first** (stops anyone else claiming it): github.com › Settings › Pages ›
+   Add a domain › `subata.com`. Add the TXT record it shows (`_github-pages-challenge-yrrabkram`) in Cloudflare, then Verify.
+2. In Cloudflare › DNS, add four A records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
+   `185.199.111.153`, and CNAME `www` → `yrrabkram.github.io`. Set every one to **DNS only** (gray cloud, not orange),
+   or GitHub can’t make the HTTPS certificate.
+3. In the repo’s Settings › Pages, wait for the certificate and tick **Enforce HTTPS**.
 
 ## Likealog URLs
 
