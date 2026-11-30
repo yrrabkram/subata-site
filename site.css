@@ -32,7 +32,7 @@ h1, h2, p, dd { text-wrap: pretty; }
 .trio a { display: block; width: min(15rem, 30vw); margin: 0 -2.2rem; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); }
 /* tossed down by hand: uneven angles, all at the same height; Likealog on top, then Kyrtn, then Recenter */
 .trio a:nth-child(1) { transform: translateX(.6rem) rotate(-7.5deg); z-index: 3; }
-.trio a:nth-child(2) { transform: rotate(-2deg); z-index: 2; }
+.trio a:nth-child(2) { transform: none; z-index: 2; }
 .trio a:nth-child(3) { transform: translateX(-.4rem) rotate(5.5deg); z-index: 1; }
 /* rolled over: comes to the front, straightens and slowly rises 45px, then slowly settles back on roll-off.
    Only the picture moves; the link underneath stays put, so the phone can't rise out from under the
@@ -40,7 +40,7 @@ h1, h2, p, dd { text-wrap: pretty; }
 .trio a:hover { z-index: 5; }
 .trio img { pointer-events: none; transition: transform 1.1s cubic-bezier(.4,0,.2,1); }
 .trio a:nth-child(1):hover img { transform: rotate(7.5deg) translateY(-45px); }
-.trio a:nth-child(2):hover img { transform: rotate(2deg) translateY(-45px); }
+.trio a:nth-child(2):hover img { transform: translateY(-45px); }
 .trio a:nth-child(3):hover img { transform: rotate(-5.5deg) translateY(-45px); }
 .trio a.front { z-index: 4; }                      /* the last phone rolled over stays on top */
 .trio img { display: block; width: 100%; height: auto; }
