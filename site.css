@@ -120,3 +120,6 @@ footer a:hover { color: var(--ink); }
 /* plain pages (404) */
 .plain main { min-height: 60vh; padding-top: 6rem; }
 .plain h1 { color: var(--bright); font: 400 3rem var(--serif); }
+
+/* for screen readers only (the page’s title, which isn’t shown) */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
