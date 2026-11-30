@@ -49,7 +49,7 @@ h1, h2, p, dd { text-wrap: pretty; }
 .work { position: relative; padding: clamp(5rem, 11vw, 8.5rem) 0; overflow: hidden; isolation: isolate; }
 .work::before { content: ""; position: absolute; inset: 0; z-index: -1; }
 .work-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2.5rem, 7vw, 6rem); align-items: center; }
-.kyrtn .copy { order: 2; }
+.flip .copy { order: 2; }               /* every other app: the phone on the left */
 .title { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.2rem; }
 .icon { width: 64px; height: 64px; border-radius: 15px; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 12px 30px rgba(0,0,0,.45); }
 .work h2 { margin: 0; color: var(--bright); font: 400 clamp(2.6rem, 6vw, 4.2rem)/1 var(--serif); letter-spacing: -.02em; }
@@ -69,9 +69,13 @@ h1, h2, p, dd { text-wrap: pretty; }
 
 .likealog { --accent: #aab4ff; }
 .likealog::before { background: url("img/stars.png") 0 0 / 900px, linear-gradient(#0b0d1e, #171733 60%, #0f1022); opacity: 1; }
+.wftm { --accent: #f0b46a; }
+.wftm h2 { font-size: clamp(2.3rem, 4.4vw, 3.3rem); }   /* the long name on two lines */
+.nb { white-space: nowrap; }
+.wftm::before { background: radial-gradient(50rem 35rem at 30% 45%, rgba(229,165,90,.16), transparent 65%), linear-gradient(#12100c, #19140e); }
 .kyrtn { --accent: #e66a83; }
 .kyrtn::before { background: radial-gradient(50rem 35rem at 75% 40%, rgba(171,28,58,.20), transparent 65%), linear-gradient(#110c0e, #170f11); }
-.kyrtn .work-grid { grid-template-columns: .95fr 1.05fr; }
+.flip .work-grid { grid-template-columns: .95fr 1.05fr; }
 .recenter { --accent: #8ee6a4; }
 .recenter::before { background:
   radial-gradient(22rem 22rem at 15% 25%, rgba(140,60,220,.20), transparent 70%),
@@ -105,8 +109,8 @@ footer a:hover { color: var(--ink); }
 
 @media (max-width: 820px) {
   .top nav { display: none; }
-  .work-grid, .kyrtn .work-grid { grid-template-columns: 1fr; gap: 3.5rem; }
-  .kyrtn .copy { order: 0; }
+  .work-grid, .flip .work-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+  .flip .copy { order: 0; }
   .phone { max-width: 15rem; }
   .trio a { width: 33vw; margin: 0 -1.5vw; }
 }
