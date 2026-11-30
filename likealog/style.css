@@ -95,6 +95,8 @@ footer a { color: var(--dim); }
 .putaway .cite a { color: var(--dim); text-decoration: none; }
 .putaway .cite a:hover { text-decoration: underline; }
 
+.nb { white-space: nowrap; }
+
 /* the story behind it: a pull quote from the press release, before “Tomorrow’s tasks become stars.” */
 .story { text-align: center; padding-top: 4rem; }
 /* a thin line under it, inside the page margins so it lines up with the sky and sounds panels above */
