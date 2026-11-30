@@ -30,20 +30,20 @@ h1, h2, p, dd { text-wrap: pretty; }
 .trio { display: flex; justify-content: center; align-items: flex-start; margin: clamp(3rem, 7vw, 5rem) auto 0; padding: 0 1rem; max-width: 70rem; }
 .trio a { display: block; width: min(13.5rem, 26vw); margin: 0 -2rem; filter: drop-shadow(0 26px 34px rgba(20,20,30,.28)); }
 /* tossed down by hand: uneven angles, all at the same height; Likealog on top, then Who Finished The Milk,
-   then Kyrtn, then Recenter (WFTM leans right, Kyrtn left: Nov 30) */
-.trio a:nth-child(1) { transform: translateX(.8rem) rotate(-7.5deg); z-index: 4; }
-.trio a:nth-child(2) { transform: translateX(.3rem) rotate(2.5deg); z-index: 3; }
-.trio a:nth-child(3) { transform: rotate(-2.5deg); z-index: 2; }
-.trio a:nth-child(4) { transform: translateX(-.4rem) rotate(5.5deg); z-index: 1; }
+   then Kyrtn, then Recenter (every angle different, to look tossed down at random: Nov 30) */
+.trio a:nth-child(1) { transform: translateX(.8rem) rotate(-8.5deg); z-index: 4; }
+.trio a:nth-child(2) { transform: translateX(.2rem) rotate(4deg); z-index: 3; }
+.trio a:nth-child(3) { transform: translateX(-.3rem) rotate(-1.5deg); z-index: 2; }
+.trio a:nth-child(4) { transform: translateX(-.6rem) rotate(7deg); z-index: 1; }
 /* rolled over: comes to the front, straightens and slowly rises 45px, then slowly settles back on roll-off.
    Only the picture moves; the link underneath stays put, so the phone can't rise out from under the
    pointer and bounce. */
 .trio a:hover { z-index: 6; }
 .trio img { pointer-events: none; transition: transform 1.1s cubic-bezier(.4,0,.2,1); }
-.trio a:nth-child(1):hover img { transform: rotate(7.5deg) translateY(-45px); }
-.trio a:nth-child(2):hover img { transform: rotate(-2.5deg) translateY(-45px); }
-.trio a:nth-child(3):hover img { transform: rotate(2.5deg) translateY(-45px); }
-.trio a:nth-child(4):hover img { transform: rotate(-5.5deg) translateY(-45px); }
+.trio a:nth-child(1):hover img { transform: rotate(8.5deg) translateY(-45px); }
+.trio a:nth-child(2):hover img { transform: rotate(-4deg) translateY(-45px); }
+.trio a:nth-child(3):hover img { transform: rotate(1.5deg) translateY(-45px); }
+.trio a:nth-child(4):hover img { transform: rotate(-7deg) translateY(-45px); }
 .trio a.front { z-index: 5; }                      /* the last phone rolled over stays on top */
 .trio img { display: block; width: 100%; height: auto; }
 
