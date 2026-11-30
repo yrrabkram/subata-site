@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A gift for you: Likealog</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="A gift for you: Likealog">
+<meta property="og:description" content="Someone gave you Likealog, to help you fall asleep.">
+<meta name="theme-color" content="#0e1022">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .gift { text-align: center; padding-top: 12vh; }
+  .gift .code { font-size: 1.5rem; letter-spacing: .12em; color: var(--bright); margin: 1.4rem 0 .4rem; }
+  .gift .cta { justify-content: center; margin: 1.8rem 0 1.4rem; }
+  .open { display: inline-flex; align-items: center; height: 3.4rem; padding: 0 1.6rem; border-radius: 999px;
+          background: #e9e6ff; color: #0e1022; font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<main class="gift">
+<h1>Someone gave you Likealog.</h1>
+<p class="dim">An app to help you fall asleep. It’s yours to keep.</p>
+<p class="code" id="code"></p>
+<div class="cta"><a class="open" id="open" href="likealog://gift">Open your gift</a></div>
+<p class="dim">Don’t have Likealog yet? Get it from the App Store, then come back and tap <i>Open your gift</i>. You can also type the code in Likealog: tap Begin, then <i>Open a gift</i>.</p>
+<div class="cta"><span class="badge"><small>Coming soon to the</small><b>App Store</b></span></div>
+<footer>© 2026 <a href="/">Subata Labs, LLC</a> · <a href="../support/">Support</a> · <a href="../privacy/">Privacy</a></footer>
+</main>
+<script>
+  // the code travels in the link (?c=ABCD-2345); it never leaves this page except into the app
+  var c = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 9);
+  if (c) { document.getElementById("code").textContent = c; document.getElementById("open").href = "likealog://gift?c=" + encodeURIComponent(c); }
+</script>
+<script src="../sky.js"></script>
+</body>
+</html>
