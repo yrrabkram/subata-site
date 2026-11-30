@@ -39,7 +39,7 @@ footer a { color: var(--dim); }
 
 
 .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; padding-top: 5rem; padding-bottom: 4rem; }
-.hero .logo { width: 7.5rem; height: auto; margin-bottom: 1.6rem;
+.hero .logo { width: 7.5rem; height: auto; margin-bottom: 2.6rem;
   filter: drop-shadow(0 0 6px rgba(199,204,255,.45)) drop-shadow(0 0 18px rgba(158,168,255,.25)); }
 .hero h1 { font-size: clamp(1.55rem, 4.2vw, 2.85rem); line-height: 1.08; font-weight: 600; letter-spacing: -.02em; margin: 0 0 1.2rem; }
 .hero h1 .l1 { white-space: nowrap; }
