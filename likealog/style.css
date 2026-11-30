@@ -95,6 +95,15 @@ footer a { color: var(--dim); }
 .putaway .cite a { color: var(--dim); text-decoration: none; }
 .putaway .cite a:hover { text-decoration: underline; }
 
+/* the story behind it: a pull quote from the press release, before “Tomorrow’s tasks become stars.” */
+.story { text-align: center; padding-top: 4rem; padding-bottom: 1.5rem; }
+.story figure { margin: 0 auto; max-width: 38rem; }
+.story blockquote { margin: 0; color: var(--bright); font-size: clamp(1.25rem, 2.6vw, 1.6rem); font-weight: 300;
+  line-height: 1.45; letter-spacing: -.005em; text-wrap: pretty; }
+.story blockquote::before { content: "\201C"; display: block; font-size: 4.2rem; line-height: .7; margin-bottom: .5rem;
+  color: rgba(170,180,255,.5); font-weight: 400; }
+.story figcaption { margin-top: 1.4rem; color: var(--dim); font-size: .9rem; }
+
 /* things to look for in the sky */
 .lookfor { padding-top: 1rem; padding-bottom: 5rem; }
 .lookfor .panel { position: relative; overflow: hidden; border: 1px solid rgba(170,180,255,.16); border-radius: 1.6rem;
