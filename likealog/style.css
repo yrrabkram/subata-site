@@ -58,8 +58,8 @@ footer a { color: var(--dim); }
 .phone img { display: block; width: 100%; height: auto; }
 .hero .phone { max-width: 17rem; }
 
-.features { padding-top: 2rem; padding-bottom: 3rem; }
-.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; padding: 4rem 0; border-top: 1px solid var(--line); }
+.features { padding-top: 0; padding-bottom: 3rem; }
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; padding: 4rem 0; }
 .feature:nth-child(even) .copy { order: 2; }
 .feature .phone { max-width: 15rem; }
 .feature h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 1rem; }
@@ -68,7 +68,8 @@ footer a { color: var(--dim); }
 .feature .cite a { color: var(--dim); text-decoration: none; }
 .feature .cite a:hover { text-decoration: underline; }
 
-.promises { padding-top: 4.5rem; padding-bottom: 4.5rem; border-top: 1px solid var(--line); text-align: center; }
+.promises { padding-top: 4.5rem; padding-bottom: 4.5rem; border-top: 1px solid var(--line); text-align: center;
+  background: rgba(11,13,30,.5); box-shadow: 0 0 0 100vmax rgba(11,13,30,.5); clip-path: inset(0 -100vmax); }
 .promises h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 2.2rem; letter-spacing: -.015em; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: left; }
 .card { border: 1px solid var(--line); background: rgba(255,255,255,.03); border-radius: 1.1rem; padding: 1.3rem 1.4rem; }
@@ -123,25 +124,21 @@ footer a { color: var(--dim); }
 @media (prefers-reduced-motion: reduce) { .lookfor svg * { animation: none !important; opacity: .9 !important; stroke-dashoffset: 0 !important; } }
 
 /* music, sounds and research */
-.sounds { padding-top: 0; padding-bottom: 5rem; }
+.sounds { padding-top: 0; padding-bottom: 2rem; }
 .sounds .panel { border: 1px solid rgba(170,180,255,.16); border-radius: 1.6rem; padding: clamp(2rem, 5vw, 3.6rem);
   background: radial-gradient(120% 90% at 50% 0%, rgba(150,110,230,.14), rgba(20,22,52,.35) 70%); }
 .sounds h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 .6rem; text-align: center; text-wrap: balance; }
 .sounds .intro { color: #b9bdd6; text-align: center; max-width: 30rem; margin: 0 auto 2.4rem; text-wrap: pretty; }
 .night { max-width: 44rem; margin: 0 auto 2.8rem; }
-.night .row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 1rem; margin-bottom: .6rem; }
-.night .lbl { color: var(--dim); font-size: .85rem; text-align: right; }
-.night .track { position: relative; height: 1.5rem; border-radius: .75rem; background: rgba(255,255,255,.035); overflow: hidden; }
-.night .track i { position: absolute; top: 0; bottom: 0; border-radius: .75rem; }
-/* axis stops: Goodnight 0%, 15 min 42%, 20 min 56%, timer end 100% */
+.night .row { margin-bottom: .6rem; }
+.night .track { position: relative; height: 2rem; border-radius: 1rem; background: rgba(255,255,255,.035); overflow: hidden; }
+.night .track i { position: absolute; top: 0; bottom: 0; border-radius: 1rem; display: flex; align-items: center; font-style: normal; }
+.night .track i span { color: #12142e; font-size: .8rem; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+.night .music span { padding-left: 1rem; }
+.night .bed { justify-content: center; }
+.night .bed span { padding-left: 1.5%; }
 .night .music { left: 0; width: 56%; background: linear-gradient(90deg, rgba(170,180,255,.75), rgba(170,180,255,.6) 72%, rgba(170,180,255,0)); }
 .night .bed { left: 32%; right: 0; background: linear-gradient(90deg, rgba(196,150,255,0), rgba(196,150,255,.55) 15%, rgba(196,150,255,.55) 88%, rgba(196,150,255,0)); }
-.night .axis { position: relative; height: 1.2rem; margin-left: 7.5rem; font-size: .78rem; color: var(--dim); }
-.night .axis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
-.night .axis span:nth-child(1) { left: 0; transform: none; }
-.night .axis span:nth-child(2) { left: 42%; }
-.night .axis span:nth-child(3) { left: 56%; }
-.night .axis span:nth-child(4) { right: 0; transform: none; }
 .sounds .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 3.4rem; }
 .sounds h3 { color: var(--bright); font-size: 1.15rem; font-weight: 600; margin: 0 0 .6rem; }
 .sounds .part p { color: #b9bdd6; font-size: .98rem; text-wrap: pretty; }
@@ -163,7 +160,19 @@ footer a { color: var(--dim); }
 .lookfor .cite a { color: var(--dim); text-decoration: none; }
 .lookfor .cite a:hover { text-decoration: underline; }
 
-.home footer { border-top: 1px solid var(--line); margin: 0; }
+/* give Likealog as a gift */
+.gift { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+.gift .panel { max-width: 40rem; margin: 0 auto; text-align: center; border: 1px solid rgba(170,180,255,.16); border-radius: 1.6rem;
+  padding: clamp(2rem, 5vw, 3rem); background: radial-gradient(120% 90% at 50% 0%, rgba(110,120,230,.16), rgba(20,22,52,.35) 70%); }
+.gift svg { width: 3rem; height: 3rem; margin-bottom: 1rem; fill: none; stroke: #aab4ff; stroke-width: 1.4; stroke-linejoin: round;
+  filter: drop-shadow(0 0 8px rgba(170,180,255,.35)); }
+.gift svg .bow { fill: #eef0ff; stroke: none; }
+.gift h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 1rem; text-wrap: balance; }
+.gift p { color: #b9bdd6; max-width: 32rem; margin: 0 auto 1rem; text-wrap: pretty; }
+.gift .got { color: var(--dim); font-size: .92rem; margin: 1.6rem auto 0; }
+.gift .got b { color: var(--ink); font-weight: 600; }
+
+.home footer { border-top: 1px solid var(--line); margin: 0; background: rgba(11,13,30,.5); }
 .home footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; padding-top: 1.6rem; padding-bottom: 2.4rem; }
 .home footer nav a { margin-left: 1.2rem; text-decoration: none; }
 .home footer nav a:first-child { margin-left: 0; }
@@ -187,10 +196,6 @@ footer a { color: var(--dim); }
   .panel .head .phone { max-width: 12rem; }
   .lookfor blockquote { text-align: left; margin-left: auto; margin-right: auto; }
   .sounds .two { grid-template-columns: 1fr; max-width: 30rem; margin: 0 auto; }
-  .night .row { grid-template-columns: 1fr; gap: .3rem; }
-  .night .lbl { text-align: left; }
-  .night .axis { margin-left: 0; font-size: .7rem; }
-  .night .axis span:nth-child(3) { display: none; }
   .home footer .wrap { justify-content: center; text-align: center; }
 }
 @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
