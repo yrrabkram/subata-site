@@ -81,6 +81,88 @@ footer a { color: var(--dim); }
 .closing p { color: #b9bdd6; }
 .closing .cta { justify-content: center; margin-top: 1.6rem; }
 
+/* putting tomorrow away for the night */
+.putaway { text-align: center; padding-top: 5rem; padding-bottom: 5rem; }
+.putaway .logo { width: 7.5rem; height: auto; margin-bottom: 2.6rem;
+  filter: drop-shadow(0 0 6px rgba(199,204,255,.45)) drop-shadow(0 0 18px rgba(158,168,255,.25)); }
+.putaway h1 { font-size: clamp(1.9rem, 4.2vw, 2.85rem); font-weight: 600; color: var(--bright); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 1.2rem; text-wrap: balance; }
+.putaway h1 .l1 { white-space: nowrap; }
+.putaway h1 .l2 { color: #a9aed0; font-weight: 300; }
+.putaway p { color: #b9bdd6; font-size: 1.1rem; max-width: 34rem; margin: 0 auto 1rem; text-wrap: pretty; }
+.putaway blockquote { max-width: 30rem; margin: 2rem auto .5rem; color: var(--ink); font-style: italic; font-size: .98rem; line-height: 1.55; text-wrap: pretty; }
+.putaway .cite { font-size: .8rem; margin: 0 auto; }
+.putaway .cite a { color: var(--dim); text-decoration: none; }
+.putaway .cite a:hover { text-decoration: underline; }
+
+/* things to look for in the sky */
+.lookfor { padding-top: 1rem; padding-bottom: 5rem; }
+.lookfor .panel { position: relative; overflow: hidden; border: 1px solid rgba(170,180,255,.16); border-radius: 1.6rem;
+  padding: clamp(2rem, 5vw, 3.6rem); background: radial-gradient(120% 90% at 50% 0%, rgba(110,120,230,.16), rgba(20,22,52,.35) 70%);
+  box-shadow: 0 0 80px rgba(120,130,255,.08) inset; }
+.lookfor h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 .6rem; text-align: center; text-wrap: balance; }
+.lookfor .intro { color: #b9bdd6; text-align: center; max-width: 30rem; margin: 0 auto 2.6rem; text-wrap: pretty; }
+.lookfor ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 3rem; }
+.lookfor li { display: flex; gap: 1.1rem; align-items: flex-start; }
+.lookfor svg { flex: none; width: 2.75rem; height: 2.75rem; fill: #eef0ff; border-radius: 50%;
+  background: rgba(8,10,28,.55); border: 1px solid rgba(170,180,255,.12); overflow: hidden; }
+.lookfor b { display: block; color: var(--bright); font-weight: 600; margin-bottom: .15rem; }
+.lookfor span { display: block; color: #a9aecb; font-size: .95rem; line-height: 1.55; text-wrap: pretty; }
+.lookfor .tw { opacity: 0; animation: appear 6s ease-in-out infinite; }
+.lookfor .d2 { animation-delay: .8s; } .lookfor .d3 { animation-delay: 1.6s; } .lookfor .d4 { animation-delay: 2.4s; } .lookfor .d5 { animation-delay: 3.2s; }
+@keyframes appear { 0% { opacity: 0; } 25%, 85% { opacity: .9; } 100% { opacity: 0; } }
+.lookfor .sat { animation: glide 7s linear infinite; }
+@keyframes glide { 0% { transform: translate(0,0); opacity: 0; } 10% { opacity: .9; } 70% { opacity: .9; } 85%, 100% { transform: translate(30px,-20px); opacity: 0; } }
+.lookfor .shoot { stroke-dasharray: 40; stroke-dashoffset: 40; animation: shoot 5s ease-out infinite; }
+@keyframes shoot { 0%, 70% { stroke-dashoffset: 40; opacity: 1; } 80% { stroke-dashoffset: 0; opacity: 1; } 92%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+.lookfor .turn { transform-origin: 20px 20px; animation: turn 40s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.lookfor .beacon { animation: blink 1.6s steps(1) infinite; }
+.lookfor .strobe { animation: strobe 1.6s infinite; }
+@keyframes blink { 0% { opacity: 1; } 30% { opacity: .15; } }
+@keyframes strobe { 0%, 48%, 56%, 100% { opacity: 0; } 50%, 54% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lookfor svg * { animation: none !important; opacity: .9 !important; stroke-dashoffset: 0 !important; } }
+
+/* music, sounds and research */
+.sounds { padding-top: 0; padding-bottom: 5rem; }
+.sounds .panel { border: 1px solid rgba(170,180,255,.16); border-radius: 1.6rem; padding: clamp(2rem, 5vw, 3.6rem);
+  background: radial-gradient(120% 90% at 50% 0%, rgba(150,110,230,.14), rgba(20,22,52,.35) 70%); }
+.sounds h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 .6rem; text-align: center; text-wrap: balance; }
+.sounds .intro { color: #b9bdd6; text-align: center; max-width: 30rem; margin: 0 auto 2.4rem; text-wrap: pretty; }
+.night { max-width: 44rem; margin: 0 auto 2.8rem; }
+.night .row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 1rem; margin-bottom: .6rem; }
+.night .lbl { color: var(--dim); font-size: .85rem; text-align: right; }
+.night .track { position: relative; height: 1.5rem; border-radius: .75rem; background: rgba(255,255,255,.035); overflow: hidden; }
+.night .track i { position: absolute; top: 0; bottom: 0; border-radius: .75rem; }
+/* axis stops: Goodnight 0%, 15 min 42%, 20 min 56%, timer end 100% */
+.night .music { left: 0; width: 56%; background: linear-gradient(90deg, rgba(170,180,255,.75), rgba(170,180,255,.6) 72%, rgba(170,180,255,0)); }
+.night .bed { left: 32%; right: 0; background: linear-gradient(90deg, rgba(196,150,255,0), rgba(196,150,255,.55) 15%, rgba(196,150,255,.55) 88%, rgba(196,150,255,0)); }
+.night .axis { position: relative; height: 1.2rem; margin-left: 7.5rem; font-size: .78rem; color: var(--dim); }
+.night .axis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.night .axis span:nth-child(1) { left: 0; transform: none; }
+.night .axis span:nth-child(2) { left: 42%; }
+.night .axis span:nth-child(3) { left: 56%; }
+.night .axis span:nth-child(4) { right: 0; transform: none; }
+.sounds .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 3.4rem; }
+.sounds h3 { color: var(--bright); font-size: 1.15rem; font-weight: 600; margin: 0 0 .6rem; }
+.sounds .part p { color: #b9bdd6; font-size: .98rem; text-wrap: pretty; }
+.sounds blockquote { margin: 1.3rem 0 .5rem; padding: .2rem 0 .2rem 1.1rem; border-left: 2px solid rgba(196,150,255,.5);
+  color: var(--ink); font-style: italic; font-size: .98rem; line-height: 1.55; text-wrap: pretty; }
+.sounds .cite { font-size: .8rem; margin: 0; }
+.sounds .cite a { color: var(--dim); text-decoration: none; }
+.sounds .cite a:hover { text-decoration: underline; }
+.sounds .note { text-align: center; color: var(--dim); font-size: .9rem; margin: 2.6rem auto 0; max-width: 32rem; text-wrap: pretty; }
+
+/* sky and sounds panels: heading beside a phone */
+.panel .head { display: grid; grid-template-columns: 1fr 13rem; gap: 3rem; align-items: center; margin-bottom: 3rem; }
+.panel .head h2, .panel .head .intro { text-align: left; margin-left: 0; }
+.panel .head .intro { margin-bottom: 0; }
+.panel .head .phone { max-width: 13rem; }
+.lookfor blockquote { margin: 1.8rem 0 .5rem; padding: .2rem 0 .2rem 1.1rem; border-left: 2px solid rgba(170,180,255,.45);
+  color: var(--ink); font-style: italic; font-size: .98rem; line-height: 1.55; max-width: 30rem; text-wrap: pretty; }
+.lookfor .cite { font-size: .8rem; margin: 0; }
+.lookfor .cite a { color: var(--dim); text-decoration: none; }
+.lookfor .cite a:hover { text-decoration: underline; }
+
 .home footer { border-top: 1px solid var(--line); margin: 0; }
 .home footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; padding-top: 1.6rem; padding-bottom: 2.4rem; }
 .home footer nav a { margin-left: 1.2rem; text-decoration: none; }
@@ -97,6 +179,18 @@ footer a { color: var(--dim); }
   .feature p { margin-left: auto; margin-right: auto; }
   .feature .phone { max-width: 14rem; }
   .grid { grid-template-columns: 1fr 1fr; }
+  .putaway h1 { font-size: min(6.9vw, 2.6rem); }
+  .lookfor ul { grid-template-columns: 1fr; gap: 1.5rem; max-width: 30rem; margin: 0 auto; }
+  .lookfor li { text-align: left; }
+  .panel .head { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+  .panel .head h2, .panel .head .intro { text-align: center; margin-left: auto; }
+  .panel .head .phone { max-width: 12rem; }
+  .lookfor blockquote { text-align: left; margin-left: auto; margin-right: auto; }
+  .sounds .two { grid-template-columns: 1fr; max-width: 30rem; margin: 0 auto; }
+  .night .row { grid-template-columns: 1fr; gap: .3rem; }
+  .night .lbl { text-align: left; }
+  .night .axis { margin-left: 0; font-size: .7rem; }
+  .night .axis span:nth-child(3) { display: none; }
   .home footer .wrap { justify-content: center; text-align: center; }
 }
 @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
