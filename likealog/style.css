@@ -96,7 +96,9 @@ footer a { color: var(--dim); }
 .putaway .cite a:hover { text-decoration: underline; }
 
 /* the story behind it: a pull quote from the press release, before “Tomorrow’s tasks become stars.” */
-.story { text-align: center; padding-top: 4rem; padding-bottom: 4rem; border-bottom: 1px solid var(--line); }   /* the same thin line as the other section breaks */
+.story { text-align: center; padding-top: 4rem; }
+/* a thin line under it, inside the page margins so it lines up with the sky and sounds panels above */
+.story::after { content: ""; display: block; margin-top: 4rem; border-top: 1px solid var(--line); }
 .story figure { margin: 0 auto; max-width: 38rem; }
 .story blockquote { margin: 0; color: var(--bright); font: italic 400 clamp(1.3rem, 2.7vw, 1.65rem)/1.5 Georgia, "Times New Roman", serif;
   text-wrap: pretty; }
