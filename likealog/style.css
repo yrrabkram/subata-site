@@ -101,7 +101,7 @@ footer a { color: var(--dim); }
   padding: clamp(2rem, 5vw, 3.6rem); background: radial-gradient(120% 90% at 50% 0%, rgba(110,120,230,.16), rgba(20,22,52,.35) 70%);
   box-shadow: 0 0 80px rgba(120,130,255,.08) inset; }
 .lookfor h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 .6rem; text-align: center; text-wrap: balance; }
-.lookfor .intro { color: #b9bdd6; text-align: center; max-width: 30rem; margin: 0 auto 2.6rem; text-wrap: pretty; }
+.lookfor .intro { color: #b9bdd6; text-align: center; max-width: 30rem; margin: 0 auto 2rem; text-wrap: pretty; }
 .lookfor ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 3rem; }
 .lookfor li { display: flex; gap: 1.1rem; align-items: flex-start; }
 .lookfor svg { flex: none; width: 2.75rem; height: 2.75rem; fill: #eef0ff; border-radius: 50%;
@@ -154,9 +154,9 @@ footer a { color: var(--dim); }
 .panel .head h2, .panel .head .intro { text-align: left; margin-left: 0; }
 .panel .head .intro { margin-bottom: 0; }
 .panel .head .phone { max-width: 13rem; }
-.lookfor blockquote { margin: 1.8rem 0 .5rem; padding: .2rem 0 .2rem 1.1rem; border-left: 2px solid rgba(170,180,255,.45);
+.lookfor blockquote { margin: 0 auto .5rem; padding: .2rem 0 .2rem 1.1rem; border-left: 2px solid rgba(170,180,255,.45);
   color: var(--ink); font-style: italic; font-size: .98rem; line-height: 1.55; max-width: 30rem; text-wrap: pretty; }
-.lookfor .cite { font-size: .8rem; margin: 0; }
+.lookfor .cite { font-size: .8rem; margin: 0 auto 2.8rem; max-width: 30rem; padding-left: 1.1rem; }
 .lookfor .cite a { color: var(--dim); text-decoration: none; }
 .lookfor .cite a:hover { text-decoration: underline; }
 
