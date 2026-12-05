@@ -1,6 +1,7 @@
 :root { color-scheme: dark; --bg: #0b0d1e; --ink: #d9dcf0; --bright: #f2f3fb; --dim: #8a8fb3; --link: #aab4ff; --line: rgba(255,255,255,.09); }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: #171733; }
+/* the page colour matches the top of the sky, so Safari’s bar over the status area on iPhone is the same dark */
+html { scroll-behavior: smooth; background: #090c1c; }
 body {
   margin: 0; color: var(--ink); background: var(--bg);
   background-image: url("img/stars.png"), linear-gradient(#090c1c, #171733);
@@ -218,7 +219,13 @@ footer a { color: var(--dim); }
   .panel .head { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
   .panel .head h2, .panel .head .intro { text-align: center; margin-left: auto; }
   .panel .head .phone { max-width: 12rem; }
-  .sounds .two { grid-template-columns: 1fr; max-width: 30rem; margin: 0 auto; }
+  /* stacked, each study follows the paragraph it backs up */
+  .sounds .parts { display: flex; flex-direction: column; max-width: 30rem; margin: 0 auto; }
+  .sounds .parts .two { display: contents; }
+  .sounds .parts .two > div:first-child { order: 1; }
+  .sounds .parts .plugs > div:first-child { order: 2; margin: 1.4rem 0 2.6rem; }
+  .sounds .parts .two:not(.plugs) > div:last-child { order: 3; }
+  .sounds .parts .plugs > div:last-child { order: 4; margin-top: 1.4rem; }
   .home footer .wrap { justify-content: center; text-align: center; }
 }
 @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
