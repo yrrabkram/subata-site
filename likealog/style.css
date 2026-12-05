@@ -125,6 +125,11 @@ footer a { color: var(--dim); }
 .lookfor .d2 { animation-delay: .8s; } .lookfor .d3 { animation-delay: 1.6s; } .lookfor .d4 { animation-delay: 2.4s; } .lookfor .d5 { animation-delay: 3.2s; }
 @keyframes appear { 0% { opacity: 0; } 25%, 85% { opacity: .9; } 100% { opacity: 0; } }
 .lookfor .sat { animation: glide 7s linear infinite; }
+.lookfor .station { animation-duration: 11s; animation-delay: -4s; }
+.lookfor .aurora { animation: shimmer 7s ease-in-out infinite alternate; }
+@keyframes shimmer { from { opacity: .45; transform: translateX(-1px); } to { opacity: .9; transform: translateX(1px); } }
+.lookfor .look { transform-origin: 20px 20px; animation: look 9s ease-in-out infinite alternate; }
+@keyframes look { from { transform: rotate(-35deg); } to { transform: rotate(35deg); } }
 @keyframes glide { 0% { transform: translate(0,0); opacity: 0; } 10% { opacity: .9; } 70% { opacity: .9; } 85%, 100% { transform: translate(30px,-20px); opacity: 0; } }
 .lookfor .shoot { stroke-dasharray: 40; stroke-dashoffset: 40; animation: shoot 5s ease-out infinite; }
 @keyframes shoot { 0%, 70% { stroke-dashoffset: 40; opacity: 1; } 80% { stroke-dashoffset: 0; opacity: 1; } 92%, 100% { stroke-dashoffset: 0; opacity: 0; } }
