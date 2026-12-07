@@ -1,6 +1,6 @@
 # subata.com
 
-The Subata Labs website: a static HTML/CSS portfolio for Likealog, Recenter and Kyrtn.
+The Subata Labs website: a static HTML/CSS portfolio for Likealog, Recenter: Calming and Kyrtn.
 Hosted free on GitHub Pages (repo `yrrabkram/subata-site`, branch `main`, root folder) at the custom domain in `CNAME`.
 
 - `index.html`, `site.css`: the home page.
