@@ -20,6 +20,7 @@
   .gift { text-align: center; padding-top: 12vh; }
   .gift .code { font-size: 1.5rem; letter-spacing: .12em; color: var(--bright); margin: 1.4rem 0 .4rem; }
   .gift .cta { justify-content: center; margin: 1.8rem 0 1.4rem; }
+  .gift .state { max-width: 24rem; margin: .8rem auto 1.4rem; color: #f3d08a; font-size: .95rem; line-height: 1.45; }
   .open { display: inline-flex; align-items: center; height: 3.4rem; padding: 0 1.6rem; border-radius: 999px;
           background: #e9e6ff; color: #0e1022; font-weight: 600; text-decoration: none; }
 </style>
@@ -29,6 +30,7 @@
 <h1>Someone gave you Likealog.</h1>
 <p class="dim">An app to help you fall asleep. It’s yours to keep.</p>
 <p class="code" id="code"></p>
+<p class="state" id="state" hidden></p>
 <div class="cta"><a class="open" id="open" href="likealog://gift">Open your gift</a></div>
 <p class="dim">Don’t have Likealog yet? Get it from the App Store, then come back and tap <i>Open your gift</i>. You can also type the code in Likealog: tap <i>Enter gift code</i>.</p>
 <div class="cta"><a class="badge" href="https://apps.apple.com/us/app/likealog/id6839461636"><small>Download on the</small><b>App Store</b></a></div>
@@ -38,6 +40,19 @@
   // the code travels in the link (?c=ABCD-2345); it never leaves this page except into the app
   var c = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 9);
   if (c) { document.getElementById("code").textContent = c; document.getElementById("open").href = "likealog://gift?c=" + encodeURIComponent(c); }
+  // say so if the gift was already opened (or refunded, or doesn’t exist); if the check fails, the page stays as it is
+  var says = {
+    opened: "This gift has already been opened. If it was you, you can open it again on any iPhone signed in to the same iCloud account.",
+    refunded: "This gift was refunded, so it can’t be opened.",
+    none: "We can’t find this gift code. Please check the link with the person who sent it."
+  };
+  if (c) fetch("https://gifts.subata.com/status?c=" + encodeURIComponent(c), { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (!says[d.status]) return;
+      var el = document.getElementById("state"); el.textContent = says[d.status]; el.hidden = false;
+      if (d.status !== "opened") document.getElementById("open").parentNode.style.display = "none";
+    }).catch(function () {});
 </script>
 <script src="../sky.js"></script>
 </body>
