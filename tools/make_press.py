@@ -62,7 +62,7 @@ def block(lines):
 def usage(sec):
     """The logo usage rules from the fact sheet, shown under the logos."""
     rules = sec.get("Logo usage")
-    return f'<div class="usage"><h3>Logo usage</h3>{block(rules)}</div>' if rules else ""
+    return f'<div class="usage"><h3>Logo usage</h3><p class="terms">By downloading these assets, you agree to the logo usage guidelines below.</p>{block(rules)}</div>' if rules else ""
 
 def size(p):
     n = p.stat().st_size
@@ -231,7 +231,6 @@ def app_page(slug, name, accent, cls, link_label):
       <a class="btn ghost" href="{rel(pdf)}" download>Fact sheet (PDF)</a>
       {primary}
     </div>
-    <p class="terms">By downloading these assets, you agree to use them solely as provided without altering, distorting, recoloring, or modifying their proportions.</p>
   </div>
 </section>
 <div class="wrap body" style="--accent:{accent}">
@@ -266,7 +265,6 @@ def index_page(cards):
     <div class="about">{block(sec.get("Boilerplate", []))}</div>
     <div class="actions"><a class="btn" href="/press/{z.name}" download>Subata Labs logo and boilerplate <span>{size(z)} zip</span></a>
       <a class="btn ghost" href="mailto:hello@subata.com">hello@subata.com</a></div>
-    <p class="terms">By downloading these assets, you agree to use them solely as provided without altering, distorting, recoloring, or modifying their proportions.</p>
   </div>
 </section>
 <div class="wrap body">
