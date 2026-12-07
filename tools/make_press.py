@@ -15,7 +15,7 @@ SITE = Path(__file__).resolve().parent.parent
 OUT = SITE / "press"
 
 APPS = [  # slug, name, accent, homepage section class, primary link label
-    ("likealog", "Likealog", "#aab4ff", "likealog", None),
+    ("likealog", "Likealog", "#aab4ff", "likealog", "View on the App Store"),
     ("who-finished-the-milk", "Who Finished The Milk", "#f0b46a", "wftm", "View on the App Store"),
     ("kyrtn", "Kyrtn", "#e66a83", "kyrtn", "Visit kyrtn.com"),
     ("recenter", "Recenter", "#8ee6a4", "recenter", "View on the App Store"),

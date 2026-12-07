@@ -51,6 +51,7 @@ footer a { color: var(--dim); }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.2rem; }
 .badge { display: inline-flex; flex-direction: column; justify-content: center; height: 3.4rem; padding: 0 1.3rem;
   background: #000; border: 1px solid #5c5f73; border-radius: .7rem; color: #fff; text-decoration: none; line-height: 1.15; }
+.badge:hover { border-color: #9a9db0; }
 .badge small { font-size: .68rem; letter-spacing: .02em; }
 .badge b { font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; }
 .cta .dim { margin: 0; font-size: .88rem; line-height: 1.4; }
