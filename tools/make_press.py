@@ -62,7 +62,12 @@ def block(lines):
 def usage(sec):
     """The logo usage rules from the fact sheet, shown under the logos."""
     rules = sec.get("Logo usage")
-    return f'<div class="usage"><h3>Logo usage</h3><p class="terms">By downloading these assets, you agree to the logo usage guidelines below.</p>{block(rules)}</div>' if rules else ""
+    return f'<div class="usage"><h3>Logo usage</h3><p class="terms">By downloading these assets, you agree to these logo usage guidelines:</p>{block(rules)}</div>' if rules else ""
+
+def ver(p):
+    """Short content hash, so browsers load a changed stylesheet right away."""
+    import hashlib
+    return hashlib.sha1(p.read_bytes()).hexdigest()[:8]
 
 def size(p):
     n = p.stat().st_size
@@ -102,8 +107,8 @@ HEAD = """<!doctype html>
 <meta name="theme-color" content="#0c0d11">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/press/press.css">
+<link rel="stylesheet" href="/site.css?v={site_v}">
+<link rel="stylesheet" href="/press/press.css?v={press_v}">
 </head>
 <body class="press">
 <header class="wrap top">
@@ -218,7 +223,7 @@ def app_page(slug, name, accent, cls, link_label):
         parts.append(f'<section class="block"><h2>{"Photos" if (kit / "photos").exists() else "Images"}</h2><div class="photos">{"".join(cells)}</div></section>')
 
     pdf = next(iter(kit.glob("*.pdf")))
-    page = HEAD.format(title=f"{name} press kit · Subata Labs", desc=f"Press kit for {name}: fact sheet, logos, icon and screenshots.") + f"""
+    page = HEAD.format(site_v=ver(SITE / "site.css"), press_v=ver(OUT / "press.css"), title=f"{name} press kit · Subata Labs", desc=f"Press kit for {name}: fact sheet, logos, icon and screenshots.") + f"""
 <section class="phero {cls}" style="--accent:{accent}">
   <div class="wrap">
     <a class="crumb" href="/press/">‹ Press</a>
@@ -257,7 +262,7 @@ def index_page(cards):
     card_html = "".join(f"""<a class="card {cls}" href="{s}/" style="--accent:{acc}"><img class="icon" src="{s}/{iv}" alt="" width="56" height="56">
       <span class="nm">{esc(n)}</span><span class="tg">{inline(t)}</span><span class="go">Press kit →</span></a>"""
         for (s, n, acc, cls, _), (t, iv, _z) in cards)
-    page = HEAD.format(title="Press · Subata Labs", desc="Press kits for Subata Labs and its apps: Likealog, Who Finished The Milk, Kyrtn and Recenter.") + f"""
+    page = HEAD.format(site_v=ver(SITE / "site.css"), press_v=ver(OUT / "press.css"), title="Press · Subata Labs", desc="Press kits for Subata Labs and its apps: Likealog, Who Finished The Milk, Kyrtn and Recenter.") + f"""
 <section class="phero home">
   <div class="wrap">
     <h1>Press</h1>
