@@ -59,6 +59,11 @@ def block(lines):
     if inlist: out.append("</ul>")
     return "\n".join(out)
 
+def usage(sec):
+    """The logo usage rules from the fact sheet, shown under the logos."""
+    rules = sec.get("Logo usage")
+    return f'<div class="usage"><h3>Logo usage</h3>{block(rules)}</div>' if rules else ""
+
 def size(p):
     n = p.stat().st_size
     return f"{n/1e6:.0f} MB" if n >= 1e7 else f"{n/1e6:.1f} MB" if n >= 1e6 else f"{n/1e3:.0f} KB"
@@ -154,7 +159,7 @@ def app_page(slug, name, accent, cls, link_label):
 
     paras = sec.get("In one paragraph", [])
     about = block(paras)
-    feats = [k for k in sec if k not in ("In one paragraph", "In this folder")]
+    feats = [k for k in sec if k not in ("In one paragraph", "In this folder", "Logo usage")]
     feat_html = "".join(f'<div class="col"><h3>{esc(k)}</h3>{block(sec[k])}</div>' for k in feats)
 
     parts = []
@@ -181,7 +186,7 @@ def app_page(slug, name, accent, cls, link_label):
             icons.append(tile(icon_view, "App icon", [("PNG " + "×".join(map(str, Image.open(p).size)), rel(p))] +
                               [("SVG", rel(s)) for s in (kit / "icon").glob("*.svg")], dark=True, kind="appicon"))
     if logos or icons:
-        parts.append(f'<section class="block"><h2>Logos and icon</h2><div class="tiles">{"".join(logos + icons)}</div></section>')
+        parts.append(f'<section class="block"><h2>Logos and icon</h2><div class="tiles">{"".join(logos + icons)}</div>{usage(sec)}</section>')
 
     # screenshots
     shots = sorted((kit / "screenshots").glob("*.png"))
@@ -191,7 +196,7 @@ def app_page(slug, name, accent, cls, link_label):
             w, h = preview(p, view / (p.stem + ".webp"), 520)
             cells.append(f'<a class="shot" href="{rel(p)}" download><img src="view/{p.stem}.webp" width="{w}" height="{h}" alt="" loading="lazy"></a>')
         W, H = Image.open(shots[0]).size
-        parts.append(f'<section class="block"><h2>Screenshots</h2><p class="note">{len(shots)} iPhone screenshots, {W} × {H}. Click one to download it.</p>'
+        parts.append(f'<section class="block"><h2>Screenshots</h2><p class="note">{f"{len(shots)} screenshots" if len(shots) > 1 else "One screenshot"}, {W} × {H}. Click {"one" if len(shots) > 1 else "it"} to download it.</p>'
                      f'<div class="shots">{"".join(cells)}</div></section>')
 
     # video
@@ -226,6 +231,7 @@ def app_page(slug, name, accent, cls, link_label):
       <a class="btn ghost" href="{rel(pdf)}" download>Fact sheet (PDF)</a>
       {primary}
     </div>
+    <p class="terms">By downloading these assets, you agree to use them solely as provided without altering, distorting, recoloring, or modifying their proportions.</p>
   </div>
 </section>
 <div class="wrap body" style="--accent:{accent}">
@@ -260,11 +266,12 @@ def index_page(cards):
     <div class="about">{block(sec.get("Boilerplate", []))}</div>
     <div class="actions"><a class="btn" href="/press/{z.name}" download>Subata Labs logo and boilerplate <span>{size(z)} zip</span></a>
       <a class="btn ghost" href="mailto:hello@subata.com">hello@subata.com</a></div>
+    <p class="terms">By downloading these assets, you agree to use them solely as provided without altering, distorting, recoloring, or modifying their proportions.</p>
   </div>
 </section>
 <div class="wrap body">
   <section class="block"><h2>The apps</h2><div class="cards">{card_html}</div></section>
-  <section class="block"><h2>Subata Labs logo</h2><div class="tiles two">{"".join(tiles)}</div></section>
+  <section class="block"><h2>Subata Labs logo</h2><div class="tiles two">{"".join(tiles)}</div>{usage(sec)}</section>
 </div>
 """ + FOOT
     (OUT / "index.html").write_text(page)
