@@ -101,14 +101,20 @@ footer a { color: var(--dim); }
 .phone.video .sound .on, .phone.video .sound[aria-pressed="true"] .off { display: none; }
 .phone.video .sound[aria-pressed="true"] .on { display: inline; }
 /* the hand-held phone: the video sits underneath and shows through the cut-out screen; the image is shifted left so the phone itself is centred */
-.phone.top.hand { max-width: 27rem; margin: 2.6rem auto 0; transform: translateX(-16.27%) rotate(-12deg); transform-origin: 66% 36%; filter: none; }
+/* --hw is the box width: 25% larger than the old 27rem, and on phones 125% of the column, centred with negative side margins */
+.phone.top.hand { --hw: min(33.75rem, 125%); width: var(--hw); max-width: none; margin: 2.4rem 0 0 calc((100% - var(--hw)) / 2); transform: translateX(-16.27%) rotate(-12deg); transform-origin: 66% 36%; filter: none; }
 .phone.hand video { left: 43.18%; top: 1.44%; width: 46.18%; height: 64.81%; border-radius: 0; }
 /* the Stargaze panel slides up over the lower part of the hand (the hand image is 1.5x as tall as wide; the panel starts ~26% above its bottom) */
 .putaway:has(.phone.hand) { padding-bottom: 0; overflow-x: clip; }  /* the tilted image’s corners would otherwise widen the page on phones */
-.phone.top.hand { margin-bottom: calc(min(27rem, 100%) * -0.4); }
+/* the research sits over the palm: it starts ~30% of the box height above the box’s bottom (box height = 1.5164 x width) */
+.phone.top.hand { margin-bottom: calc(var(--hw) * -0.41); }
+.putaway:has(.phone.hand) blockquote { margin-top: 0; text-shadow: 0 1px 14px rgba(5,6,16,.95), 0 0 4px rgba(5,6,16,.8); }
+.putaway:has(.phone.hand) blockquote::before { display: none; }
+.putaway:has(.phone.hand) .cite { text-shadow: 0 1px 10px rgba(5,6,16,.95); }
+.putaway:has(.phone.hand) .cta, .putaway:has(.phone.hand) .price { position: relative; z-index: 2; }
 /* layering: panel background < hand < panel text. The panel makes no stacking context of its own (no z-index, no backdrop-filter),
    so the hand (z 1) paints over its background and the panel's children (z 2) paint over the hand */
-.putaway:has(.phone.hand) + .lookfor { padding-top: 0; }
+.putaway:has(.phone.hand) + .lookfor { padding-top: calc(clamp(2rem, 5vw, 3.6rem) - 3px); }  /* same as the panel’s own top padding, so the panel edge sits midway between the citation and the headline */
 .phone.top.hand { z-index: 1; }
 .putaway:has(.phone.hand) + .lookfor .panel > * { position: relative; z-index: 2; }
 /* hand-phone-shadow.png is the same hand at the same scale on a bigger canvas with a soft shadow. The box keeps the old image’s
@@ -265,3 +271,4 @@ footer a { color: var(--dim); }
   .home footer .wrap { justify-content: center; text-align: center; }
 }
 @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .phone.hand .sound { left: calc(100% - 4.8rem); bottom: 26.5%; } }  /* on phones the bigger hand fills the width, so the speaker sits under the fingertips */
