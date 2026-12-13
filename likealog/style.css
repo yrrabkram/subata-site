@@ -83,6 +83,10 @@ footer a { color: var(--dim); }
 .closing h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); letter-spacing: -.015em; margin: 1.4rem 0 .6rem; }
 .closing p { color: #b9bdd6; }
 .closing .cta { justify-content: center; margin-top: 1.6rem; }
+.cta.top { justify-content: center; margin: 1.6rem 0 0; }
+.putaway .price { margin: .7rem auto 0; text-align: center; font-size: .85rem; color: #8f93ad; }
+.phone.top { max-width: 15rem; margin: 2.4rem auto 1rem; }
+.cta.mid { justify-content: center; margin-top: 2.2rem; }
 
 /* putting tomorrow away for the night */
 .putaway { text-align: center; padding-top: 5rem; padding-bottom: 5rem; }
