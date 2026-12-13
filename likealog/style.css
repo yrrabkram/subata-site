@@ -185,10 +185,10 @@ footer a { color: var(--dim); }
 /* music, sounds and research */
 /* a quiet line of text between the Stargaze and audio panels, no box */
 .fadeout { text-align: center; padding-top: 0; padding-bottom: 5rem; }
-.fadeout p { color: var(--dim); }  /* the citations’ color, e.g. Jespersen et al. */
+.fadeout p { color: #b9bdd6; }  /* like the panel intros */
 .fadeout h2 { color: var(--bright); }  /* white, like the panel headings */
-.fadeout h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 .9rem; text-wrap: balance; }  /* same as the panel headings */
-.fadeout p { max-width: 34rem; margin: 0 auto; font-size: 1.15rem; font-weight: 400; line-height: 1.6; text-wrap: pretty; }
+.fadeout h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 .6rem; text-wrap: balance; }  /* same as the panel headings */
+.fadeout p { max-width: 30rem; margin: 0 auto; text-wrap: pretty; }
 .sounds { padding-top: 0; padding-bottom: 2rem; }
 .sounds .panel { border: 1px solid rgba(170,180,255,.16); border-radius: 1.6rem; padding: clamp(2rem, 5vw, 3.6rem);
   background: radial-gradient(120% 90% at 50% 0%, rgba(150,110,230,.14), rgba(20,22,52,.35) 70%); }
