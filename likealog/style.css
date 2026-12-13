@@ -111,6 +111,12 @@ footer a { color: var(--dim); }
 .putaway:has(.phone.hand) + .lookfor { padding-top: 0; }
 .phone.top.hand { z-index: 1; }
 .putaway:has(.phone.hand) + .lookfor .panel > * { position: relative; z-index: 2; }
+/* hand-phone-shadow.png is the same hand at the same scale on a bigger canvas with a soft shadow. The box keeps the old image’s
+   shape (1100 x 1668 source px), so the video, speaker and overlap maths are unchanged; the shadow image hangs out past it,
+   up behind the 2018 research, which sits on top */
+.phone.hand { aspect-ratio: 1100 / 1668; }
+.phone.hand img { position: absolute; left: -1.818%; top: -30.1%; width: 132.73%; max-width: none; height: auto; }
+.putaway:has(.phone.hand) blockquote, .putaway:has(.phone.hand) .cite { position: relative; z-index: 2; }
 .phone.hand .sound { right: auto; left: calc(100% + .2rem); bottom: 34%; transform: rotate(12deg); }  /* stays upright while the hand tilts */
 
 /* putting tomorrow away for the night */
