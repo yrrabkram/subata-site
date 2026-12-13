@@ -52,6 +52,9 @@ footer a { color: var(--dim); }
 .badge { display: inline-flex; flex-direction: column; justify-content: center; height: 3.4rem; padding: 0 1.3rem;
   background: #000; border: 1px solid #5c5f73; border-radius: .7rem; color: #fff; text-decoration: none; line-height: 1.15; }
 .badge:hover { border-color: #9a9db0; }
+.appstore { display: inline-block; line-height: 0; border-radius: 9px; transition: opacity .2s; }
+.appstore:hover { opacity: .85; }
+.appstore img { display: block; height: 48px; width: auto; }
 .badge small { font-size: .68rem; letter-spacing: .02em; }
 .badge b { font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; }
 .cta .dim { margin: 0; font-size: .88rem; line-height: 1.4; }
@@ -86,7 +89,29 @@ footer a { color: var(--dim); }
 .cta.top { justify-content: center; margin: 1.6rem 0 0; }
 .putaway .price { margin: .7rem auto 0; text-align: center; font-size: .85rem; color: #8f93ad; }
 .phone.top { max-width: 15rem; margin: 2.4rem auto 1rem; }
-.cta.mid { justify-content: center; margin-top: 2.2rem; }
+.cta.mid { justify-content: center; margin: 0 0 2.6rem; }
+.phone.video { position: relative; }
+.phone.video video { position: absolute; left: 8.47%; top: 4.3%; width: 83.06%; height: 91.4%; object-fit: cover; border-radius: 14% / 6.5%; background: #0b0d1e; }
+.phone.video img { position: relative; }
+.phone.video .sound { position: absolute; right: -3.4rem; bottom: 6%; width: 2.4rem; height: 2.4rem; padding: .5rem; border-radius: 50%;
+  border: 1px solid rgba(170,180,255,.28); background: rgba(14,16,36,.6); color: #c9cdf0; cursor: pointer; transition: border-color .2s, color .2s; }
+.phone.video .sound:hover { border-color: rgba(170,180,255,.6); color: #fff; }
+.phone.video .sound svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.phone.video .sound .spk { fill: currentColor; stroke: none; }
+.phone.video .sound .on, .phone.video .sound[aria-pressed="true"] .off { display: none; }
+.phone.video .sound[aria-pressed="true"] .on { display: inline; }
+/* the hand-held phone: the video sits underneath and shows through the cut-out screen; the image is shifted left so the phone itself is centred */
+.phone.top.hand { max-width: 27rem; margin: 2.6rem auto 0; transform: translateX(-16.27%) rotate(-12deg); transform-origin: 66% 36%; filter: none; }
+.phone.hand video { left: 43.18%; top: 1.44%; width: 46.18%; height: 64.81%; border-radius: 0; }
+/* the Stargaze panel slides up over the lower part of the hand (the hand image is 1.5x as tall as wide; the panel starts ~26% above its bottom) */
+.putaway:has(.phone.hand) { padding-bottom: 0; overflow-x: clip; }  /* the tilted image’s corners would otherwise widen the page on phones */
+.phone.top.hand { margin-bottom: calc(min(27rem, 100%) * -0.4); }
+/* layering: panel background < hand < panel text. The panel makes no stacking context of its own (no z-index, no backdrop-filter),
+   so the hand (z 1) paints over its background and the panel's children (z 2) paint over the hand */
+.putaway:has(.phone.hand) + .lookfor { padding-top: 0; }
+.phone.top.hand { z-index: 1; }
+.putaway:has(.phone.hand) + .lookfor .panel > * { position: relative; z-index: 2; }
+.phone.hand .sound { right: auto; left: calc(100% + .2rem); bottom: 34%; transform: rotate(12deg); }  /* stays upright while the hand tilts */
 
 /* putting tomorrow away for the night */
 .putaway { text-align: center; padding-top: 5rem; padding-bottom: 5rem; }

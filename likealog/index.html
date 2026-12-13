@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=2026121301">
+<link rel="stylesheet" href="style.css?v=2026121309">
 </head>
 <body class="home">
 
@@ -28,11 +28,11 @@
   <img class="logo" src="img/logo.svg" alt="Likealog" width="233" height="211">
   <h1><span class="l1">Put tomorrow’s to-do list up,</span><br><span class="l2">and sleep well&nbsp;tonight.</span></h1>
   <p>Your tasks become stars, held by a constellation for safekeeping for the night, and given back to you tomorrow. It’s a small bedtime ritual, a sleep tool, and a productivity boost in the&nbsp;morning.</p>
-  <div class="cta top"><a class="badge" href="https://apps.apple.com/us/app/likealog/id6839461636"><small>Download on the</small><b>App Store</b></a></div>
+  <div class="cta top"><a class="appstore" href="https://apps.apple.com/us/app/likealog/id6839461636"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="144" height="48"></a></div>
   <p class="price">Free for 7&nbsp;days, then&nbsp;$14.99&nbsp;once. No&nbsp;subscription.</p>
-  <div class="phone top"><img src="img/framed-5-night.webp" alt="Likealog at night: stars and a constellation over a dark blue sky" width="560" height="1103"></div>
   <blockquote>In a 2018 sleep-lab study, people who spent five minutes writing a to-do list before bed fell asleep about nine minutes faster than people who wrote about what they’d already&nbsp;done.</blockquote>
   <p class="cite"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5758411/">Scullin et al., Journal of Experimental Psychology: General</a></p>
+  <div class="phone top video hand"><video src="img/night-sky.mp4" poster="img/night-sky-poster.jpg" autoplay muted loop playsinline aria-label="Likealog at night: stars and the Milky Way slowly turning overhead"></video><img src="img/hand-phone.png?v=2" alt="" width="720" height="1092"><button class="sound" type="button" aria-label="Play the sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><g class="off"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g><g class="on"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g></svg></button></div>
 </section>
 
 <section class="wrap lookfor" id="look-for">
@@ -95,6 +95,7 @@
 </section>
 
 <section class="wrap story" id="story">
+  <div class="cta mid"><a class="appstore" href="https://apps.apple.com/us/app/likealog/id6839461636"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="144" height="48"></a></div>
   <figure>
     <blockquote>Years ago, I worked at a summer camp in Texas. On clear nights, we’d drag our cots out of the tents and stay up for hours spotting satellites and counting shooting stars. Likealog is my way of recreating part of <span class="nb">that memory.</span></blockquote>
     <figcaption>Mark Barry, founder of Subata&nbsp;Labs</figcaption>
@@ -124,7 +125,6 @@
     <div class="card"><b>No sharing</b><span>Your tasks are private. <a href="privacy/">Privacy policy</a></span></div>
     <div class="card"><b>No internet needed</b><span>Everything but real flights, the space stations and purchases works even when you’re not&nbsp;online.</span></div>
   </div>
-  <div class="cta mid"><a class="badge" href="https://apps.apple.com/us/app/likealog/id6839461636"><small>Download on the</small><b>App Store</b></a></div>
 </section>
 
 <section class="wrap gift" id="gift">
@@ -140,7 +140,7 @@
   <img class="icon" src="img/icon-256.png" alt="" width="84" height="84">
   <h2>Sleep well tonight.</h2>
   <p>Likealog for iPhone, from Subata Labs.</p>
-  <div class="cta"><a class="badge" href="https://apps.apple.com/us/app/likealog/id6839461636"><small>Download on the</small><b>App Store</b></a></div>
+  <div class="cta"><a class="appstore" href="https://apps.apple.com/us/app/likealog/id6839461636"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="144" height="48"></a></div>
 </section>
 </main>
 
@@ -151,5 +151,17 @@
   </div>
 </footer>
 <script src="sky.js"></script>
+<script>
+// the night-sky recording plays silently; the small speaker beside it turns Likealog's sound on and off
+document.querySelectorAll('.phone.video').forEach(function (box) {
+  var v = box.querySelector('video'), b = box.querySelector('.sound');
+  b.addEventListener('click', function () {
+    v.muted = !v.muted;
+    if (!v.muted) { v.volume = 0.8; v.play(); }
+    b.setAttribute('aria-pressed', String(!v.muted));
+    b.setAttribute('aria-label', v.muted ? 'Play the sound' : 'Mute the sound');
+  });
+});
+</script>
 </body>
 </html>
