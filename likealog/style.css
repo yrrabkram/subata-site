@@ -89,7 +89,7 @@ footer a { color: var(--dim); }
 .cta.top { justify-content: center; margin: 1.6rem 0 0; }
 .putaway .price { margin: .7rem auto 0; text-align: center; font-size: .85rem; color: #8f93ad; }
 .phone.top { max-width: 15rem; margin: 2.4rem auto 1rem; }
-.cta.mid { justify-content: center; margin: 0 0 2.6rem; }
+.cta.mid { justify-content: center; margin: 2.4rem 0 0; }  /* under the founder quote */
 .phone.video { position: relative; }
 .phone.video video { position: absolute; left: 8.47%; top: 4.3%; width: 83.06%; height: 91.4%; object-fit: cover; border-radius: 14% / 6.5%; background: #0b0d1e; }
 .phone.video img { position: relative; }
