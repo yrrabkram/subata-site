@@ -59,3 +59,8 @@ This forwards only. Replying *as* hello@ needs a sending service later.
 subata.com/likealog/ is Likealog’s only website. The old site at https://yrrabkram.github.io/likealog-site/
 (repo yrrabkram/likealog-site) is just redirects now: /, /support/ and /privacy/ go to the same pages here.
 App Store Connect should use https://subata.com/likealog/, …/likealog/support/ and …/likealog/privacy/.
+
+## Squish Rush URLs
+
+`squishrush/` is the game’s website: subata.com/squishrush/, with support/, privacy/ and terms/. App Store Connect should use
+those for the marketing, support and privacy links. Its pictures come from `tools/make_squishrush.py`. Bump `style.css?v=` when the CSS changes.
