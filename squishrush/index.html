@@ -17,7 +17,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <header class="wrap top"><a href="/"><img src="/img/subata-labs-logo-white.svg" alt="Subata Labs" width="140" height="17"></a></header>
@@ -28,7 +28,11 @@
     <p class="sub">Aim, bounce, and pop your way through a world of giggling squishies.</p>
     <p class="soon">Coming to iPhone and iPad February 25, 2027!</p>
     <div class="stage">
-      <img class="phone" src="img/play.webp?v=2" alt="Squish Rush on an iPhone: colorful shots bouncing all over a board of laughing squishies, three of them saying “ha!”" width="640" height="1261">
+      <div class="phone live">
+        <img src="img/play.webp?v=3" alt="Squish Rush on an iPhone: a stream of colorful shots bouncing through a board of laughing squishies" width="640" height="1261">
+        <video data-src="img/play.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <img class="frame" src="img/frame.webp" alt="" width="640" height="1261">
+      </div>
       <button type="button" data-voice="bright" data-says="glub glub!|BWA HA HA!|ho ho ho!" class="sq" style="--w:9.6rem;--x:4%;--y:8%;--t:6.4s;--mx:-2%" aria-label="Poke Kraken Up"><img src="img/kraken.webp" alt="" width="311" height="300"><span class="ha" aria-hidden="true"></span></button>
       <button type="button" data-voice="deep" data-says="RAWR!|rawr ha ha!|ho ho ho!" class="sq" style="--w:8.6rem;--x:79%;--y:3%;--t:5.6s;--mx:77%" aria-label="Poke Rawrbert"><img src="img/rawrbert.webp?v=2" alt="" width="257" height="300"><span class="ha" aria-hidden="true"></span></button>
       <button type="button" data-voice="deep" data-says="snort!|heh heh!|warm and giggly!" class="sq far" style="--w:6.6rem;--x:19%;--y:40%;--t:5.2s" aria-label="Poke Biscuit"><img src="img/biscuit.webp" alt="" width="270" height="276"><span class="ha" aria-hidden="true"></span></button>
@@ -36,6 +40,7 @@
       <button type="button" data-voice="deep" data-says="woof!|heh heh heh!|again! again!" class="sq" style="--w:9.8rem;--x:2%;--y:66%;--t:5.8s;--mx:-3%" aria-label="Poke Luna"><img src="img/lunalab.webp" alt="" width="354" height="268"><span class="ha" aria-hidden="true"></span></button>
       <button type="button" data-voice="tiny" data-says="squish!|pfff, ha ha!|so squishy!" class="sq" style="--w:9rem;--x:82%;--y:64%;--t:6.6s;--mx:80%" aria-label="Poke the foam star"><img src="img/foamstar.webp" alt="" width="274" height="268"><span class="ha" aria-hidden="true"></span></button>
     </div>
+    <p class="film"><button type="button" id="sound" aria-label="Turn sound on" title="Turn sound on" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.6V5.4L7.2 9.5z" fill="currentColor"/><path class="waves" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button type="button" id="still" aria-label="Pause" title="Pause" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ii" d="M9 7v10M15 7v10"/><path class="go" d="M9 6.8v10.4l8-5.2z" fill="currentColor"/></svg></button></p>
   </div>
 </section>
 
@@ -44,24 +49,26 @@
     <h2>Over 200 squishies to pop and collect</h2>
     <p>Each one has its own face, its own story and its own special move. Go ahead, give them a poke.</p>
     <ul class="crew">
-    <li><button type="button" data-voice="deep" data-says="woof!|heh heh heh!|again! again!" class="sq" aria-label="Poke Luna"><img src="img/lunalab.webp" alt="" width="354" height="268"><span class="ha" aria-hidden="true"></span></button><h3>Luna</h3><p>The very best girl. Already loves you.</p></li>
+    <li><button type="button" data-voice="deep" data-says="woof!|heh heh heh!|again! again!" class="sq" aria-label="Poke Luna"><img src="img/lunalab.webp" alt="" width="354" height="268"><span class="ha" aria-hidden="true"></span></button><h3>Luna</h3><p>The very best girl. Already loves you.</p><small>Pets Pack</small></li>
     <li><button type="button" data-voice="bright" data-says="HA HA HA!|chomp chomp!|that tickles!" class="sq" aria-label="Poke Chompers"><img src="img/chompers.webp" alt="" width="360" height="178"><span class="ha" aria-hidden="true"></span></button><h3>Chompers</h3><p>So many teeth. Only uses them to smile.</p></li>
     <li><button type="button" data-voice="bright" data-says="tee-hee!|eep!|lucky me!" class="sq" aria-label="Poke Freckles"><img src="img/freckles.webp" alt="" width="297" height="300"><span class="ha" aria-hidden="true"></span></button><h3>Freckles</h3><p>Born lucky. Happy to share.</p></li>
-    <li><button type="button" data-voice="deep" data-says="plink plonk!|la la la!|ho ho!" class="sq" aria-label="Poke Keys"><img src="img/keys.webp" alt="" width="297" height="273"><span class="ha" aria-hidden="true"></span></button><h3>Keys</h3><p>Eighty-eight of them. Has a favorite. Won’t say which.</p></li>
+    <li><button type="button" data-voice="deep" data-says="plink plonk!|la la la!|ho ho!" class="sq" aria-label="Poke Keys"><img src="img/keys.webp" alt="" width="297" height="273"><span class="ha" aria-hidden="true"></span></button><h3>Keys</h3><p>Eighty-eight of them. Has a favorite. Won’t say which.</p><small>Music Pack</small></li>
     <li><button type="button" data-voice="bright" data-says="ooh!|tee-hee-hee!|flutter flutter!" class="sq" aria-label="Poke Mona"><img src="img/mona.webp" alt="" width="354" height="300"><span class="ha" aria-hidden="true"></span></button><h3>Mona</h3><p>Used to be a caterpillar. Barely remembers it.</p></li>
     <li><button type="button" data-voice="bright" data-says="glub glub!|BWA HA HA!|ho ho ho!" class="sq" aria-label="Poke Kraken Up"><img src="img/kraken.webp" alt="" width="311" height="300"><span class="ha" aria-hidden="true"></span></button><h3>Kraken Up</h3><p>Terror of the seven seas. Can’t keep a straight face.</p></li>
     <li><button type="button" data-voice="bright" data-says="chirp!|ooh, shiny!|ha ha!" class="sq" aria-label="Poke Jay"><img src="img/jay.webp" alt="" width="303" height="300"><span class="ha" aria-hidden="true"></span></button><h3>Jay</h3><p>Yes, he’s blue. No, he’s not sad about it.</p></li>
-    <li><button type="button" data-voice="bright" data-says="hello!|hello hello!|hello? hello!" class="sq" aria-label="Poke Kiwi"><img src="img/kiwi.webp" alt="" width="315" height="297"><span class="ha" aria-hidden="true"></span></button><h3>Kiwi</h3><p>Knows four words. They’re all “hello.”</p></li>
+    <li><button type="button" data-voice="bright" data-says="hello!|hello hello!|hello? hello!" class="sq" aria-label="Poke Kiwi"><img src="img/kiwi.webp" alt="" width="315" height="297"><span class="ha" aria-hidden="true"></span></button><h3>Kiwi</h3><p>Knows four words. They’re all “hello.”</p><small>Pets Pack</small></li>
     </ul>
   </div>
 </section>
 
-<section class="feature">
+<div class="crowd"><img src="img/crowd.webp" alt="A happy crowd of squishies, giggling as colorful shots bounce between them" width="1680" height="720" loading="lazy"><video data-src="img/crowd.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+
+<section class="feature over">
   <div class="wrap grid">
     <div class="copy">
       <h2>Visit their homes</h2>
       <p>Epic and legendary squishies have homes of their own. Help them design their space, and poke everything you see.</p>
-      <p>This is Luna’s. She’s a real black Lab mix who joined our family in 2020, and now she’s a legendary squishy.</p>
+      <p>This is Luna’s. She’s a real black Lab mix who joined our family in 2020, and now she’s a legendary squishy in the Pets Pack.</p>
     </div>
     <img class="phone" src="img/home.webp?v=2" alt="Luna the black Lab squishy at home by a sunny lake, with her doghouse, pool, tennis ball, rope toy and a big bowl of kibble" width="640" height="1261" loading="lazy">
   </div>
@@ -74,18 +81,31 @@
       <p>Pop a squishy with a name and it’s yours to keep. New groups open as you reach higher levels, from the backyard to the bottom of the sea.</p>
       <p>Jelly, slime, mochi, foam and crunchy squishies each have their own sound. Set one giggling and it can spread across the whole board.</p>
     </div>
-    <img class="phone" src="img/book.webp?v=2" alt="The Squish Book’s Squishies page, with some squishies found and some empty spots still to fill" width="640" height="1261" loading="lazy">
+    <img class="phone" src="img/book.webp?v=3" alt="The Squish Book’s Squishies page, with some squishies found and some empty spots still to fill" width="640" height="1261" loading="lazy">
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <figure>
+      <h2>Why I made it</h2>
+      <blockquote>
+        <p>I wanted to make an iPhone game, but I was trepidatious about building yet another game that feels overly violent or negative. So, I figured if people are going to spend time on their screens playing games anyway, why not make one that shows and encourages unbridled optimism? I hope its positive energy is as contagious as the game&nbsp;itself.</p>
+        <p>My grown son and daughter gave feedback on each new build, and a friend’s two teenage daughters tested it and shared ideas. A few of the squishies were requests from friends and&nbsp;family.</p>
+      </blockquote>
+      <figcaption>Mark Barry, founder of Subata&nbsp;Labs</figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="facts">
   <div class="wrap">
-    <h2>Good to know</h2>
+    <h2>Game on</h2>
     <dl>
+      <div><dt>18 challenges</dt><dd>Play a quick Rush, earn 83 Game Center achievements and compare scores with friends.</dd></div>
       <div><dt>Free to play</dt><dd>Collect 139 squishies without paying a thing. Three packs of 21 more are optional, one-time purchases.</dd></div>
       <div><dt>No ads</dt><dd>None at all. No energy limits and no random purchases, either.</dd></div>
       <div><dt>Plays offline</dt><dd>On a plane, in the car or anywhere else. There’s no account to make.</dd></div>
-      <div><dt>18 challenges</dt><dd>Play a quick Rush, earn 83 Game Center achievements and compare scores with friends.</dd></div>
       <div><dt>Share your collection</dt><dd>Friends can look through your Squish Book, and you can look through theirs.</dd></div>
       <div><dt>iPhone, iPad and iPhone Duo</dt><dd>Needs iOS 18 or iPadOS 18, or later.</dd></div>
     </dl>
@@ -101,6 +121,30 @@ document.querySelectorAll("img").forEach(function (i) {
   i.addEventListener("error", again);
   if (i.complete && !i.naturalWidth) again();
 });
+// the silent videos: only near the screen, never with Reduce Motion on, and they can be paused
+(function () {
+  var calm = matchMedia("(prefers-reduced-motion: reduce)"), all = [].slice.call(document.querySelectorAll("video[data-src]")), near = new Map();
+  var still = document.getElementById("still"), sound = document.getElementById("sound"), game = document.querySelector(".live video"), paused = false;
+  function label(b, words) { b.title = words; b.setAttribute("aria-label", words); }
+  function hear(on) { game.muted = !on; sound.classList.toggle("loud", on); label(sound, on ? "Turn sound off" : "Turn sound on"); }
+  function tend() {
+    all.forEach(function (v) {
+      if (near.get(v) && !paused && !calm.matches) {
+        if (!v.src) { v.src = v.dataset.src; v.addEventListener("playing", function () { v.classList.add("on"); }); }
+        v.play().catch(function (e) { if (e.name === "NotAllowedError" && !v.muted) { hear(false); v.play().catch(function () {}); } });
+      } else v.pause();
+      if (calm.matches) v.classList.remove("on");
+    });
+    still.hidden = sound.hidden = calm.matches; label(still, paused ? "Play" : "Pause"); still.classList.toggle("off", paused);
+  }
+  if (!window.IntersectionObserver) return;
+  var eye = new IntersectionObserver(function (seen) { seen.forEach(function (s) { near.set(s.target, s.isIntersecting); }); tend(); }, { rootMargin: "100px" });
+  all.forEach(function (v) { eye.observe(v); });
+  if (calm.addEventListener) calm.addEventListener("change", tend);
+  still.addEventListener("click", function () { paused = !paused; tend(); });
+  sound.addEventListener("click", function () { hear(game.muted); if (!game.muted) paused = false; tend(); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) game.pause(); else tend(); });
+})();
 // a poke makes a squishy giggle: a squash, something to say, and its own laugh from the game
 (function () {
   var AC = window.AudioContext || window.webkitAudioContext, ac, raw = {}, ready = {};

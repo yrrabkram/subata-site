@@ -18,13 +18,34 @@ img { display: block; max-width: 100%; height: auto; }
 .top a:hover { opacity: 1; }
 
 /* hero */
-.hero { position: relative; isolation: isolate; text-align: center; padding: 2.5rem 0 5rem; }
+.hero { position: relative; isolation: isolate; text-align: center; padding: 2.5rem 0 2.5rem; }
 .hero::before { content: ""; position: absolute; inset: -8rem 0 -10rem; z-index: -1; background: radial-gradient(46rem 34rem at 50% 38%, rgba(146,70,190,.5), transparent 70%); }
 .logo { width: min(27rem, 78vw); margin: 0 auto 1.6rem; filter: drop-shadow(0 18px 30px rgba(0,0,0,.35)); }
 .sub { max-width: 33rem; margin: 0 auto 1.8rem; font-size: clamp(1.1rem, 2.3vw, 1.3rem); line-height: 1.5; color: #e7deef; }
 .soon { display: inline-block; padding: .8rem 1.5rem; border-radius: 999px; background: var(--pink); color: #2a0a1c; font: 800 1rem/1.2 var(--round); }
 .stage { position: relative; max-width: 60rem; margin: 3.2rem auto 0; }
 .phone { width: min(19rem, 62vw); margin: 0 auto; filter: drop-shadow(0 34px 50px rgba(0,0,0,.55)); }
+
+/* the game playing inside the phone */
+.live { position: relative; }
+.live video { position: absolute; left: 7.8%; top: 3.95%; width: 84.4%; height: 92.1%; object-fit: cover; border-radius: 11.5% / 5.3%; }
+.live .frame { position: absolute; inset: 0; }
+video { opacity: 0; transition: opacity .5s; }
+video.on { opacity: 1; }
+.film { margin: 1.8rem 0 0; display: flex; justify-content: center; gap: .4rem; position: relative; z-index: 1; }
+.film button { min-height: 44px; padding: 0 1.1rem; border: 0; background: none; color: var(--bright); font: 700 1rem var(--round); cursor: pointer; }
+.film button { width: 44px; padding: 0; display: grid; place-items: center; color: var(--dim); }
+.film button[hidden], .film .go, .film .off .ii { display: none; }
+.film .off .go { display: inline; }
+.film .waves, .film .loud .x { display: none; }
+.film .loud .waves { display: inline; }
+.film button:hover { color: var(--bright); }
+.film svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* a crowd of them */
+.crowd { position: relative; width: 100%; aspect-ratio: 7 / 3; max-height: 50rem; overflow: hidden; }
+.crowd::after { content: ""; position: absolute; inset: 0 -40px; pointer-events: none; box-shadow: inset 0 26px 30px -18px rgba(10,3,20,.75), inset 0 -26px 30px -18px rgba(10,3,20,.75); }
+.crowd img, .crowd video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* squishies you can poke */
 .sq { appearance: none; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -38,7 +59,7 @@ img { display: block; max-width: 100%; height: auto; }
 @keyframes ha { 0% { opacity: 0; transform: translate(-50%, 8px) scale(.7) } 25% { opacity: 1; transform: translate(-50%, -6px) scale(1.1) } 100% { opacity: 0; transform: translate(-50%, -26px) scale(1) } }
 
 /* meet them */
-.meet { padding: 4rem 0 5rem; text-align: center; }
+.meet { padding: 3rem 0 5rem; text-align: center; }
 h2 { font-size: clamp(2rem, 4.8vw, 3.1rem); line-height: 1.1; letter-spacing: -.01em; margin: 0 0 1rem; }
 .meet > .wrap > p { max-width: 34rem; margin: 0 auto 3rem; }
 .crew { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6rem 1.5rem; margin: 0; padding: 0; list-style: none; }
@@ -46,13 +67,26 @@ h2 { font-size: clamp(2rem, 4.8vw, 3.1rem); line-height: 1.1; letter-spacing: -.
 .crew .sq img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
 .crew h3 { margin: 0; font-size: 1.15rem; }
 .crew p { margin: .1rem auto 0; max-width: 13rem; font-size: .95rem; line-height: 1.45; color: var(--dim); }
+.crew small { display: block; margin-top: .3rem; font: 700 .82rem/1.4 var(--round); color: #d9b8ff; }
 
 /* features */
 .feature { padding: 4.5rem 0; }
 .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2.5rem, 7vw, 6rem); align-items: center; }
-.flip .copy { order: 2; }
+.over .phone { rotate: 4deg; }
+.flip .phone { rotate: -4deg; }
+@media (min-width: 821px) { .flip { position: relative; z-index: 2; padding-top: 0; margin-top: -3.6rem; } .flip .copy { padding-top: 3.6rem; } .flip .phone { translate: -3.2rem 0; } }
 .feature p { max-width: 30rem; margin: 0 0 1rem; }
 .feature .phone { width: min(16.5rem, 66vw); }
+
+.over { position: relative; z-index: 1; padding-top: 0; padding-bottom: 0; margin-top: -7rem; }
+.over .copy { padding-top: 7rem; position: relative; z-index: 1; }
+
+/* why */
+.why { padding: .5rem 0 4.5rem; text-align: center; }
+.why figure { max-width: 48rem; margin: 0 auto; padding: 3rem clamp(1.5rem, 6vw, 4rem); border: 1px solid var(--line); border-radius: 32px; background: rgba(255,255,255,.045); }
+.why blockquote { margin: 0; font-size: 1.12rem; }
+.why blockquote p { margin: 0 0 1.1rem; }
+.why figcaption { color: var(--dim); font: 700 1rem var(--round); }
 
 /* facts */
 .facts { padding: 4.5rem 0 5.5rem; }
@@ -79,19 +113,24 @@ footer a:hover { color: var(--bright); }
 
 @media (max-width: 820px) {
   .grid { grid-template-columns: 1fr; gap: 2.6rem; text-align: center; }
-  .flip .copy { order: 0; }
   .feature p { margin-left: auto; margin-right: auto; }
   .feature { padding: 3.2rem 0; }
+  .over { padding-top: 0; padding-bottom: .6rem; margin-top: -4rem; }
+  .over .phone { order: -1; }
+  .over .copy { padding-top: 0; }
   .crew { grid-template-columns: repeat(2, 1fr); }
   .stage .sq { width: calc(var(--w) * .72); }
   .stage .far { display: none; }
 }
 @media (max-width: 560px) {
   body { font-size: 17px; }
+  .crowd { aspect-ratio: 4 / 3; }
+  .why blockquote { font-size: 1.05rem; }
+  .why figure { padding: 2.2rem 1.4rem; border-radius: 26px; }
   .facts dl { grid-template-columns: 1fr; }
   .phone { width: 58vw; }
   .soon { padding: .8rem 1rem; font-size: clamp(.68rem, 3.4vw, .88rem); white-space: nowrap; }
   .stage .sq { width: calc(var(--w) * .5); left: var(--mx, var(--x)); }
   footer .wrap { flex-direction: column; align-items: center; }
 }
-@media (prefers-reduced-motion: reduce) { .stage .sq, .sq.hee img, .sq.hee .ha { animation: none; } .sq.hee .ha { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { video[data-src] { display: none; } .stage .sq, .sq.hee img, .sq.hee .ha { animation: none; } .sq.hee .ha { opacity: 1; } }
