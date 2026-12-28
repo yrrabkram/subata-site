@@ -23,6 +23,8 @@ img { display: block; max-width: 100%; height: auto; }
 .logo { width: min(27rem, 78vw); margin: 0 auto 1.6rem; filter: drop-shadow(0 18px 30px rgba(0,0,0,.35)); }
 .sub { max-width: 33rem; margin: 0 auto 1.8rem; font-size: clamp(1.1rem, 2.3vw, 1.3rem); line-height: 1.5; color: #e7deef; }
 .soon { display: inline-block; padding: .8rem 1.5rem; border-radius: 999px; background: var(--pink); color: #2a0a1c; font: 800 1rem/1.2 var(--round); }
+.beta { margin: .7rem 0 0; font-size: 1rem; color: #b9adc9; }
+.beta a { display: inline-block; padding: .5rem 0; text-underline-offset: 3px; }
 .stage { position: relative; max-width: 60rem; margin: 3.2rem auto 0; }
 .phone { width: min(19rem, 62vw); margin: 0 auto; filter: drop-shadow(0 34px 50px rgba(0,0,0,.55)); }
 
