@@ -84,8 +84,8 @@ h2 { font-size: clamp(2rem, 4.8vw, 3.1rem); line-height: 1.1; letter-spacing: -.
 /* why */
 .why { padding: .5rem 0 4.5rem; text-align: center; }
 .why figure { max-width: 48rem; margin: 0 auto; padding: 3rem clamp(1.5rem, 6vw, 4rem); border: 1px solid var(--line); border-radius: 32px; background: rgba(255,255,255,.045); }
-.why blockquote { margin: 0; font-size: 1.12rem; }
-.why blockquote p { margin: 0 0 1.1rem; }
+.why blockquote { margin: 0; color: var(--bright); font: 800 clamp(1.5rem, 3.4vw, 2.2rem)/1.3 var(--round); }
+.why blockquote p { margin: 0 0 1.4rem; text-wrap: balance; }
 .why figcaption { color: var(--dim); font: 700 1rem var(--round); }
 
 /* facts */
@@ -116,7 +116,8 @@ footer a:hover { color: var(--bright); }
   .feature p { margin-left: auto; margin-right: auto; }
   .feature { padding: 3.2rem 0; }
   .over { padding-top: 0; padding-bottom: .6rem; margin-top: -4rem; }
-  .over .phone { order: -1; }
+  .over .phone, .flip .phone { order: -1; }
+  .flip .copy { position: relative; z-index: 1; }
   .over .copy { padding-top: 0; }
   .crew { grid-template-columns: repeat(2, 1fr); }
   .stage .sq { width: calc(var(--w) * .72); }
@@ -125,7 +126,6 @@ footer a:hover { color: var(--bright); }
 @media (max-width: 560px) {
   body { font-size: 17px; }
   .crowd { aspect-ratio: 4 / 3; }
-  .why blockquote { font-size: 1.05rem; }
   .why figure { padding: 2.2rem 1.4rem; border-radius: 26px; }
   .facts dl { grid-template-columns: 1fr; }
   .phone { width: 58vw; }
