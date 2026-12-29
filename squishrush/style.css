@@ -90,7 +90,7 @@ video.on { opacity: 1; }
 @keyframes jiggle { 0%, 100% { transform: none; } 8% { transform: scale(1.08,.87) rotate(-1.2deg); } 22% { transform: scale(.965,1.1) rotate(1.4deg); } 37% { transform: scale(1.025,.945) rotate(-1.2deg); } 52% { transform: scale(.988,1.03) rotate(.8deg); } 68% { transform: scale(1.006,.985) rotate(-.4deg); } 84% { transform: scale(.998,1.006); } }
 
 /* meet them */
-.meet { padding: 3rem 0 5rem; text-align: center; }
+.meet { overflow-x: clip; padding: 3rem 0 5rem; text-align: center; }
 h2 { font-size: clamp(2rem, 4.8vw, 3.1rem); line-height: 1.1; letter-spacing: -.01em; margin: 0 0 1rem; }
 .meet > .wrap > p { max-width: 34rem; margin: 0 auto 3rem; }
 .crew { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6rem 1.5rem; margin: 0; padding: 0; list-style: none; }
